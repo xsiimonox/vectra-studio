@@ -1,3 +1,4 @@
+import { aquariumStyles, syncAquariumTheme } from "./aquarium-design";
 import { LitElement, html, css, svg, nothing, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, LovelaceCardConfig } from "custom-card-helpers";
@@ -1681,6 +1682,7 @@ export class MobiusScheduleCard extends LitElement {
   }
 
   protected render() {
+    syncAquariumTheme(this, (this.hass?.themes as { darkMode?: boolean } | undefined)?.darkMode);
     if (!this._config) return nothing;
 
     if (this._error) {
@@ -2299,6 +2301,7 @@ export class MobiusScheduleCard extends LitElement {
       color: var(--secondary-text-color);
       font-size: 0.85em;
     }
+    ${aquariumStyles}
   `;
 }
 

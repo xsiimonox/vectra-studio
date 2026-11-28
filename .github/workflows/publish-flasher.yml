@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - examples/d1-mini-vl53l0x-water-level.yaml
+      - examples/aquarium.css
+      - examples/aquarium-design.js
       - flasher/**
       - .github/workflows/publish-flasher.yml
   workflow_dispatch:
@@ -33,7 +35,7 @@ jobs:
       - name: Assemble flasher site
         run: |
           mkdir -p site/firmware
-          cp flasher/index.html site/index.html
+          cp flasher/index.html flasher/aquarium.css site/
           cp -R "${{ steps.firmware.outputs.name }}/." site/firmware/
           touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

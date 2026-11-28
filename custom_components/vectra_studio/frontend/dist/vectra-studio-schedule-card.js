@@ -1,100 +1,196 @@
-var Se=Object.defineProperty;var ot=Object.getOwnPropertyDescriptor;var at=(r,t)=>{for(var e in t)Se(r,e,{get:t[e],enumerable:!0})};var f=(r,t,e,i)=>{for(var n=i>1?void 0:i?ot(t,e):t,o=r.length-1,a;o>=0;o--)(a=r[o])&&(n=(i?a(t,e,n):a(n))||n);return i&&n&&Se(t,e,n),n};var W=window,B=W.ShadowRoot&&(W.ShadyCSS===void 0||W.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,te=Symbol(),ke=new WeakMap,R=class{constructor(t,e,i){if(this._$cssResult$=!0,i!==te)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e}get styleSheet(){let t=this.o,e=this.t;if(B&&t===void 0){let i=e!==void 0&&e.length===1;i&&(t=ke.get(e)),t===void 0&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),i&&ke.set(e,t))}return t}toString(){return this.cssText}},Pe=r=>new R(typeof r=="string"?r:r+"",void 0,te),ie=(r,...t)=>{let e=r.length===1?r[0]:t.reduce(((i,n,o)=>i+(a=>{if(a._$cssResult$===!0)return a.cssText;if(typeof a=="number")return a;throw Error("Value passed to 'css' function must be a 'css' function result: "+a+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(n)+r[o+1]),r[0]);return new R(e,r,te)},ne=(r,t)=>{B?r.adoptedStyleSheets=t.map((e=>e instanceof CSSStyleSheet?e:e.styleSheet)):t.forEach((e=>{let i=document.createElement("style"),n=W.litNonce;n!==void 0&&i.setAttribute("nonce",n),i.textContent=e.cssText,r.appendChild(i)}))},q=B?r=>r:r=>r instanceof CSSStyleSheet?(t=>{let e="";for(let i of t.cssRules)e+=i.cssText;return Pe(e)})(r):r;var re,G=window,Ae=G.trustedTypes,st=Ae?Ae.emptyScript:"",Te=G.reactiveElementPolyfillSupport,ae={toAttribute(r,t){switch(t){case Boolean:r=r?st:null;break;case Object:case Array:r=r==null?r:JSON.stringify(r)}return r},fromAttribute(r,t){let e=r;switch(t){case Boolean:e=r!==null;break;case Number:e=r===null?null:Number(r);break;case Object:case Array:try{e=JSON.parse(r)}catch{e=null}}return e}},Me=(r,t)=>t!==r&&(t==t||r==r),oe={attribute:!0,type:String,converter:ae,reflect:!1,hasChanged:Me},se="finalized",w=class extends HTMLElement{constructor(){super(),this._$Ei=new Map,this.isUpdatePending=!1,this.hasUpdated=!1,this._$El=null,this._$Eu()}static addInitializer(t){var e;this.finalize(),((e=this.h)!==null&&e!==void 0?e:this.h=[]).push(t)}static get observedAttributes(){this.finalize();let t=[];return this.elementProperties.forEach(((e,i)=>{let n=this._$Ep(i,e);n!==void 0&&(this._$Ev.set(n,i),t.push(n))})),t}static createProperty(t,e=oe){if(e.state&&(e.attribute=!1),this.finalize(),this.elementProperties.set(t,e),!e.noAccessor&&!this.prototype.hasOwnProperty(t)){let i=typeof t=="symbol"?Symbol():"__"+t,n=this.getPropertyDescriptor(t,i,e);n!==void 0&&Object.defineProperty(this.prototype,t,n)}}static getPropertyDescriptor(t,e,i){return{get(){return this[e]},set(n){let o=this[t];this[e]=n,this.requestUpdate(t,o,i)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)||oe}static finalize(){if(this.hasOwnProperty(se))return!1;this[se]=!0;let t=Object.getPrototypeOf(this);if(t.finalize(),t.h!==void 0&&(this.h=[...t.h]),this.elementProperties=new Map(t.elementProperties),this._$Ev=new Map,this.hasOwnProperty("properties")){let e=this.properties,i=[...Object.getOwnPropertyNames(e),...Object.getOwnPropertySymbols(e)];for(let n of i)this.createProperty(n,e[n])}return this.elementStyles=this.finalizeStyles(this.styles),!0}static finalizeStyles(t){let e=[];if(Array.isArray(t)){let i=new Set(t.flat(1/0).reverse());for(let n of i)e.unshift(q(n))}else t!==void 0&&e.push(q(t));return e}static _$Ep(t,e){let i=e.attribute;return i===!1?void 0:typeof i=="string"?i:typeof t=="string"?t.toLowerCase():void 0}_$Eu(){var t;this._$E_=new Promise((e=>this.enableUpdating=e)),this._$AL=new Map,this._$Eg(),this.requestUpdate(),(t=this.constructor.h)===null||t===void 0||t.forEach((e=>e(this)))}addController(t){var e,i;((e=this._$ES)!==null&&e!==void 0?e:this._$ES=[]).push(t),this.renderRoot!==void 0&&this.isConnected&&((i=t.hostConnected)===null||i===void 0||i.call(t))}removeController(t){var e;(e=this._$ES)===null||e===void 0||e.splice(this._$ES.indexOf(t)>>>0,1)}_$Eg(){this.constructor.elementProperties.forEach(((t,e)=>{this.hasOwnProperty(e)&&(this._$Ei.set(e,this[e]),delete this[e])}))}createRenderRoot(){var t;let e=(t=this.shadowRoot)!==null&&t!==void 0?t:this.attachShadow(this.constructor.shadowRootOptions);return ne(e,this.constructor.elementStyles),e}connectedCallback(){var t;this.renderRoot===void 0&&(this.renderRoot=this.createRenderRoot()),this.enableUpdating(!0),(t=this._$ES)===null||t===void 0||t.forEach((e=>{var i;return(i=e.hostConnected)===null||i===void 0?void 0:i.call(e)}))}enableUpdating(t){}disconnectedCallback(){var t;(t=this._$ES)===null||t===void 0||t.forEach((e=>{var i;return(i=e.hostDisconnected)===null||i===void 0?void 0:i.call(e)}))}attributeChangedCallback(t,e,i){this._$AK(t,i)}_$EO(t,e,i=oe){var n;let o=this.constructor._$Ep(t,i);if(o!==void 0&&i.reflect===!0){let a=(((n=i.converter)===null||n===void 0?void 0:n.toAttribute)!==void 0?i.converter:ae).toAttribute(e,i.type);this._$El=t,a==null?this.removeAttribute(o):this.setAttribute(o,a),this._$El=null}}_$AK(t,e){var i;let n=this.constructor,o=n._$Ev.get(t);if(o!==void 0&&this._$El!==o){let a=n.getPropertyOptions(o),l=typeof a.converter=="function"?{fromAttribute:a.converter}:((i=a.converter)===null||i===void 0?void 0:i.fromAttribute)!==void 0?a.converter:ae;this._$El=o,this[o]=l.fromAttribute(e,a.type),this._$El=null}}requestUpdate(t,e,i){let n=!0;t!==void 0&&(((i=i||this.constructor.getPropertyOptions(t)).hasChanged||Me)(this[t],e)?(this._$AL.has(t)||this._$AL.set(t,e),i.reflect===!0&&this._$El!==t&&(this._$EC===void 0&&(this._$EC=new Map),this._$EC.set(t,i))):n=!1),!this.isUpdatePending&&n&&(this._$E_=this._$Ej())}async _$Ej(){this.isUpdatePending=!0;try{await this._$E_}catch(e){Promise.reject(e)}let t=this.scheduleUpdate();return t!=null&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){var t;if(!this.isUpdatePending)return;this.hasUpdated,this._$Ei&&(this._$Ei.forEach(((n,o)=>this[o]=n)),this._$Ei=void 0);let e=!1,i=this._$AL;try{e=this.shouldUpdate(i),e?(this.willUpdate(i),(t=this._$ES)===null||t===void 0||t.forEach((n=>{var o;return(o=n.hostUpdate)===null||o===void 0?void 0:o.call(n)})),this.update(i)):this._$Ek()}catch(n){throw e=!1,this._$Ek(),n}e&&this._$AE(i)}willUpdate(t){}_$AE(t){var e;(e=this._$ES)===null||e===void 0||e.forEach((i=>{var n;return(n=i.hostUpdated)===null||n===void 0?void 0:n.call(i)})),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$Ek(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$E_}shouldUpdate(t){return!0}update(t){this._$EC!==void 0&&(this._$EC.forEach(((e,i)=>this._$EO(i,this[i],e))),this._$EC=void 0),this._$Ek()}updated(t){}firstUpdated(t){}};w[se]=!0,w.elementProperties=new Map,w.elementStyles=[],w.shadowRootOptions={mode:"open"},Te?.({ReactiveElement:w}),((re=G.reactiveElementVersions)!==null&&re!==void 0?re:G.reactiveElementVersions=[]).push("1.6.3");var le,V=window,T=V.trustedTypes,Ne=T?T.createPolicy("lit-html",{createHTML:r=>r}):void 0,de="$lit$",x=`lit$${(Math.random()+"").slice(9)}$`,Oe="?"+x,lt=`<${Oe}>`,P=document,C=()=>P.createComment(""),D=r=>r===null||typeof r!="object"&&typeof r!="function",Fe=Array.isArray,ct=r=>Fe(r)||typeof r?.[Symbol.iterator]=="function",ce=`[ 	
-\f\r]`,H=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,Ie=/-->/g,Le=/>/g,S=RegExp(`>|${ce}(?:([^\\s"'>=/]+)(${ce}*=${ce}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`,"g"),Re=/'/g,He=/"/g,ze=/^(?:script|style|textarea|title)$/i,Ue=r=>(t,...e)=>({_$litType$:r,strings:t,values:e}),d=Ue(1),K=Ue(2),A=Symbol.for("lit-noChange"),h=Symbol.for("lit-nothing"),Ce=new WeakMap,k=P.createTreeWalker(P,129,null,!1);function je(r,t){if(!Array.isArray(r)||!r.hasOwnProperty("raw"))throw Error("invalid template strings array");return Ne!==void 0?Ne.createHTML(t):t}var dt=(r,t)=>{let e=r.length-1,i=[],n,o=t===2?"<svg>":"",a=H;for(let l=0;l<e;l++){let s=r[l],u,p,_=-1,m=0;for(;m<s.length&&(a.lastIndex=m,p=a.exec(s),p!==null);)m=a.lastIndex,a===H?p[1]==="!--"?a=Ie:p[1]!==void 0?a=Le:p[2]!==void 0?(ze.test(p[2])&&(n=RegExp("</"+p[2],"g")),a=S):p[3]!==void 0&&(a=S):a===S?p[0]===">"?(a=n??H,_=-1):p[1]===void 0?_=-2:(_=a.lastIndex-p[2].length,u=p[1],a=p[3]===void 0?S:p[3]==='"'?He:Re):a===He||a===Re?a=S:a===Ie||a===Le?a=H:(a=S,n=void 0);let b=a===S&&r[l+1].startsWith("/>")?" ":"";o+=a===H?s+lt:_>=0?(i.push(u),s.slice(0,_)+de+s.slice(_)+x+b):s+x+(_===-2?(i.push(void 0),l):b)}return[je(r,o+(r[e]||"<?>")+(t===2?"</svg>":"")),i]},O=class r{constructor({strings:t,_$litType$:e},i){let n;this.parts=[];let o=0,a=0,l=t.length-1,s=this.parts,[u,p]=dt(t,e);if(this.el=r.createElement(u,i),k.currentNode=this.el.content,e===2){let _=this.el.content,m=_.firstChild;m.remove(),_.append(...m.childNodes)}for(;(n=k.nextNode())!==null&&s.length<l;){if(n.nodeType===1){if(n.hasAttributes()){let _=[];for(let m of n.getAttributeNames())if(m.endsWith(de)||m.startsWith(x)){let b=p[a++];if(_.push(m),b!==void 0){let y=n.getAttribute(b.toLowerCase()+de).split(x),$=/([.?@])?(.*)/.exec(b);s.push({type:1,index:o,name:$[2],strings:y,ctor:$[1]==="."?he:$[1]==="?"?pe:$[1]==="@"?me:N})}else s.push({type:6,index:o})}for(let m of _)n.removeAttribute(m)}if(ze.test(n.tagName)){let _=n.textContent.split(x),m=_.length-1;if(m>0){n.textContent=T?T.emptyScript:"";for(let b=0;b<m;b++)n.append(_[b],C()),k.nextNode(),s.push({type:2,index:++o});n.append(_[m],C())}}}else if(n.nodeType===8)if(n.data===Oe)s.push({type:2,index:o});else{let _=-1;for(;(_=n.data.indexOf(x,_+1))!==-1;)s.push({type:7,index:o}),_+=x.length-1}o++}}static createElement(t,e){let i=P.createElement("template");return i.innerHTML=t,i}};function M(r,t,e=r,i){var n,o,a,l;if(t===A)return t;let s=i!==void 0?(n=e._$Co)===null||n===void 0?void 0:n[i]:e._$Cl,u=D(t)?void 0:t._$litDirective$;return s?.constructor!==u&&((o=s?._$AO)===null||o===void 0||o.call(s,!1),u===void 0?s=void 0:(s=new u(r),s._$AT(r,e,i)),i!==void 0?((a=(l=e)._$Co)!==null&&a!==void 0?a:l._$Co=[])[i]=s:e._$Cl=s),s!==void 0&&(t=M(r,s._$AS(r,t.values),s,i)),t}var ue=class{constructor(t,e){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=e}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){var e;let{el:{content:i},parts:n}=this._$AD,o=((e=t?.creationScope)!==null&&e!==void 0?e:P).importNode(i,!0);k.currentNode=o;let a=k.nextNode(),l=0,s=0,u=n[0];for(;u!==void 0;){if(l===u.index){let p;u.type===2?p=new F(a,a.nextSibling,this,t):u.type===1?p=new u.ctor(a,u.name,u.strings,this,t):u.type===6&&(p=new ge(a,this,t)),this._$AV.push(p),u=n[++s]}l!==u?.index&&(a=k.nextNode(),l++)}return k.currentNode=P,o}v(t){let e=0;for(let i of this._$AV)i!==void 0&&(i.strings!==void 0?(i._$AI(t,i,e),e+=i.strings.length-2):i._$AI(t[e])),e++}},F=class r{constructor(t,e,i,n){var o;this.type=2,this._$AH=h,this._$AN=void 0,this._$AA=t,this._$AB=e,this._$AM=i,this.options=n,this._$Cp=(o=n?.isConnected)===null||o===void 0||o}get _$AU(){var t,e;return(e=(t=this._$AM)===null||t===void 0?void 0:t._$AU)!==null&&e!==void 0?e:this._$Cp}get parentNode(){let t=this._$AA.parentNode,e=this._$AM;return e!==void 0&&t?.nodeType===11&&(t=e.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,e=this){t=M(this,t,e),D(t)?t===h||t==null||t===""?(this._$AH!==h&&this._$AR(),this._$AH=h):t!==this._$AH&&t!==A&&this._(t):t._$litType$!==void 0?this.g(t):t.nodeType!==void 0?this.$(t):ct(t)?this.T(t):this._(t)}k(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}$(t){this._$AH!==t&&(this._$AR(),this._$AH=this.k(t))}_(t){this._$AH!==h&&D(this._$AH)?this._$AA.nextSibling.data=t:this.$(P.createTextNode(t)),this._$AH=t}g(t){var e;let{values:i,_$litType$:n}=t,o=typeof n=="number"?this._$AC(t):(n.el===void 0&&(n.el=O.createElement(je(n.h,n.h[0]),this.options)),n);if(((e=this._$AH)===null||e===void 0?void 0:e._$AD)===o)this._$AH.v(i);else{let a=new ue(o,this),l=a.u(this.options);a.v(i),this.$(l),this._$AH=a}}_$AC(t){let e=Ce.get(t.strings);return e===void 0&&Ce.set(t.strings,e=new O(t)),e}T(t){Fe(this._$AH)||(this._$AH=[],this._$AR());let e=this._$AH,i,n=0;for(let o of t)n===e.length?e.push(i=new r(this.k(C()),this.k(C()),this,this.options)):i=e[n],i._$AI(o),n++;n<e.length&&(this._$AR(i&&i._$AB.nextSibling,n),e.length=n)}_$AR(t=this._$AA.nextSibling,e){var i;for((i=this._$AP)===null||i===void 0||i.call(this,!1,!0,e);t&&t!==this._$AB;){let n=t.nextSibling;t.remove(),t=n}}setConnected(t){var e;this._$AM===void 0&&(this._$Cp=t,(e=this._$AP)===null||e===void 0||e.call(this,t))}},N=class{constructor(t,e,i,n,o){this.type=1,this._$AH=h,this._$AN=void 0,this.element=t,this.name=e,this._$AM=n,this.options=o,i.length>2||i[0]!==""||i[1]!==""?(this._$AH=Array(i.length-1).fill(new String),this.strings=i):this._$AH=h}get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}_$AI(t,e=this,i,n){let o=this.strings,a=!1;if(o===void 0)t=M(this,t,e,0),a=!D(t)||t!==this._$AH&&t!==A,a&&(this._$AH=t);else{let l=t,s,u;for(t=o[0],s=0;s<o.length-1;s++)u=M(this,l[i+s],e,s),u===A&&(u=this._$AH[s]),a||(a=!D(u)||u!==this._$AH[s]),u===h?t=h:t!==h&&(t+=(u??"")+o[s+1]),this._$AH[s]=u}a&&!n&&this.j(t)}j(t){t===h?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}},he=class extends N{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===h?void 0:t}},ut=T?T.emptyScript:"",pe=class extends N{constructor(){super(...arguments),this.type=4}j(t){t&&t!==h?this.element.setAttribute(this.name,ut):this.element.removeAttribute(this.name)}},me=class extends N{constructor(t,e,i,n,o){super(t,e,i,n,o),this.type=5}_$AI(t,e=this){var i;if((t=(i=M(this,t,e,0))!==null&&i!==void 0?i:h)===A)return;let n=this._$AH,o=t===h&&n!==h||t.capture!==n.capture||t.once!==n.once||t.passive!==n.passive,a=t!==h&&(n===h||o);o&&this.element.removeEventListener(this.name,this,n),a&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){var e,i;typeof this._$AH=="function"?this._$AH.call((i=(e=this.options)===null||e===void 0?void 0:e.host)!==null&&i!==void 0?i:this.element,t):this._$AH.handleEvent(t)}},ge=class{constructor(t,e,i){this.element=t,this.type=6,this._$AN=void 0,this._$AM=e,this.options=i}get _$AU(){return this._$AM._$AU}_$AI(t){M(this,t)}};var De=V.litHtmlPolyfillSupport;De?.(O,F),((le=V.litHtmlVersions)!==null&&le!==void 0?le:V.litHtmlVersions=[]).push("2.8.0");var We=(r,t,e)=>{var i,n;let o=(i=e?.renderBefore)!==null&&i!==void 0?i:t,a=o._$litPart$;if(a===void 0){let l=(n=e?.renderBefore)!==null&&n!==void 0?n:null;o._$litPart$=a=new F(t.insertBefore(C(),l),l,void 0,e??{})}return a._$AI(r),a};var _e,fe;var E=class extends w{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){var t,e;let i=super.createRenderRoot();return(t=(e=this.renderOptions).renderBefore)!==null&&t!==void 0||(e.renderBefore=i.firstChild),i}update(t){let e=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=We(e,this.renderRoot,this.renderOptions)}connectedCallback(){var t;super.connectedCallback(),(t=this._$Do)===null||t===void 0||t.setConnected(!0)}disconnectedCallback(){var t;super.disconnectedCallback(),(t=this._$Do)===null||t===void 0||t.setConnected(!1)}render(){return A}};E.finalized=!0,E._$litElement$=!0,(_e=globalThis.litElementHydrateSupport)===null||_e===void 0||_e.call(globalThis,{LitElement:E});var Be=globalThis.litElementPolyfillSupport;Be?.({LitElement:E});((fe=globalThis.litElementVersions)!==null&&fe!==void 0?fe:globalThis.litElementVersions=[]).push("3.3.3");var qe=r=>t=>typeof t=="function"?((e,i)=>(customElements.define(e,i),i))(r,t):((e,i)=>{let{kind:n,elements:o}=i;return{kind:n,elements:o,finisher(a){customElements.define(e,a)}}})(r,t);var ht=(r,t)=>t.kind==="method"&&t.descriptor&&!("value"in t.descriptor)?{...t,finisher(e){e.createProperty(t.key,r)}}:{kind:"field",key:Symbol(),placement:"own",descriptor:{},originalKey:t.key,initializer(){typeof t.initializer=="function"&&(this[t.key]=t.initializer.call(this))},finisher(e){e.createProperty(t.key,r)}},pt=(r,t,e)=>{t.constructor.createProperty(e,r)};function Y(r){return(t,e)=>e!==void 0?pt(r,t,e):ht(r,t)}function v(r){return Y({...r,state:!0})}var ve,li=((ve=window.HTMLSlotElement)===null||ve===void 0?void 0:ve.prototype.assignedElements)!=null?(r,t)=>r.assignedElements(t):(r,t)=>r.assignedNodes(t).filter((e=>e.nodeType===Node.ELEMENT_NODE));var Ge,I;(function(r){r.language="language",r.system="system",r.comma_decimal="comma_decimal",r.decimal_comma="decimal_comma",r.space_comma="space_comma",r.none="none"})(Ge||(Ge={})),(function(r){r.language="language",r.system="system",r.am_pm="12",r.twenty_four="24"})(I||(I={}));var mt=function(r){if(r.time_format===I.language||r.time_format===I.system){var t=r.time_format===I.language?r.language:void 0,e=new Date().toLocaleString(t);return e.includes("AM")||e.includes("PM")}return r.time_format===I.am_pm};var Ve=function(r,t){return gt(t).format(r)},gt=function(r){return new Intl.DateTimeFormat(r.language,{hour:"numeric",minute:"2-digit",hour12:mt(r)})};var U={};at(U,{default:()=>bt,editor:()=>_t,scene_card:()=>ft,schedule_card:()=>vt});var _t={entity:"Scene selection entity",entity_helper:"The select.*_scene_selection entity for the tank this card should control.",device_id:"Light or pump device",device_id_helper:"Any one light or pump in the schedule group this card should show -- never the Tank device itself."},ft={title:"Scene",running_normal_schedule:"Running the normal schedule.",active_suffix:"active",remaining_suffix:"remaining",normal_schedule_tile:"Normal schedule",entity_not_found:"Entity not found:"},vt={loading:"Loading\u2026",device_not_found:"This device could not be found.",no_tank_found:"This device isn't linked to a Mobius tank.",group_not_found:"Couldn't find this device's own schedule group.",light_title:"Light Schedule",pump_title:"Pump Schedule",lunar_phases_active:"Lunar phases active",lunar_enable:"Enable moon cycle tracking",lunar_disable:"Disable moon cycle tracking",moon_phase_new:"New Moon",moon_phase_waxing_crescent:"Waxing Crescent",moon_phase_waxing_gibbous:"Waxing Gibbous",moon_phase_full:"Full Moon",moon_phase_waning_gibbous:"Waning Gibbous",moon_phase_waning_crescent:"Waning Crescent",scene_running_instead:"is running instead of the schedule",remaining_suffix:"remaining",speed_not_reliable:"speed (flow reading not reliable on this device)",no_flow_data:"No flow or speed data available.",currently_running:"Currently running",edit_schedule:"Edit schedule",is_unavailable:"is unavailable.",are_unavailable:"are unavailable.",no_channel_data:"No channel data available -- every light in this group is currently unavailable.",overall_intensity:"Overall intensity",loading_history:"Loading history\u2026",no_history_yet:"No history recorded yet today.",back:"Back",period_day:"Day",period_night:"Night",period_sunrise:"Sunrise",period_sunset:"Sunset",time:"Time",period:"Period",mode:"Mode",cancel:"Cancel",save:"Save",parent_pump:"Parent pump",no_other_pumps:"No other pumps found on this tank.",anti_sync:"Anti-Sync",ecosmart_back:"EcoSmart Back",reverse_hint:"A negative value reverses rotation direction, on pumps that support it.",schedule_saved:"Schedule saved.",saving_schedule:"Saving\u2026",save_schedule:"Save schedule to device",app_cache_note:"The Mobius app keeps its own copy of the schedule and won't show changes made here. To bring it up to date, download the .mob file after saving and import it in the app.",mixed_channels_note:"These lights don't all have the same channels; each is sent only the channels it has.",add_point:"Add point",delete:"Delete",variance_none:"None",variance_low:"Low",variance_medium:"Medium",variance_high:"High",download_mob:"Download .mob",exporting_mob:"Exporting\u2026",load_mob:"Load .mob",importing_mob:"Loading\u2026",mob_wrong_extension:"Please choose a .mob file.",mob_invalid_json:"This file doesn't look like a valid .mob file.",seconds_unit:"s"},bt={editor:_t,scene_card:ft,schedule_card:vt};var yt={en:U};function Ke(r,t){let e=t.split(".").reduce((i,n)=>i&&typeof i=="object"?i[n]:void 0,r);return typeof e=="string"?e:void 0}function c(r,t){let e=(t||(typeof navigator<"u"?navigator.language:"en")).split("-")[0].toLowerCase(),i=yt[e]??U;return Ke(i,r)??Ke(U,r)??r}function Ye(r){let t=Math.floor(r/60),e=r%60;return`${t}:${String(e).padStart(2,"0")}`}function Xe(r,t=Date.now()){let e=typeof r.ends_at=="string"?Date.parse(r.ends_at):NaN;if(!Number.isNaN(e))return Math.max(0,Math.round((e-t)/1e3));let i=r.duration_remaining_seconds;return typeof i=="number"?i:void 0}var J=class{constructor(t){this._host=t}sync(t){t&&this._handle===void 0?this._handle=setInterval(()=>this._host.requestUpdate(),1e3):t||this.stop()}stop(){this._handle!==void 0&&(clearInterval(this._handle),this._handle=void 0)}};function $t(r){return r.length<=1?r[0]||"":r.length===2?`${r[0]} and ${r[1]}`:`${r.slice(0,-1).join(", ")}, and ${r[r.length-1]}`}var Z=600,Q=200,wt={coolwhite:"#d6ecff",blue:"#2f6fed",royalblue:"#4169e1",green:"#43a047",red:"#e53935",uv:"#9400d3",warmwhite:"#ffe0b2",violet:"#8a2be2",deepblue:"#1a237e",deepred:"#b71c1c",neutralwhite:"#f5f5dc",yellow:"#fdd835",amber:"#ffb300",farred:"#4a0000",moonlight:"#7986cb",moonlightwhite:"#c5cae9",moonlightblue:"#5c6bc0",cyan:"#00bcd4",lime:"#c0ca33",blueandwhite:"#90a4ae",redandwhite:"#ef9a9a",uv_plus:"#7b1fa2",white:"#e0e0e0"},Je=["#4fc3f7","#ff8a65","#aed581","#ba68c8","#ffd54f"];function j(r){let t=wt[r.toLowerCase()];if(t)return t;let e=0;for(let i=0;i<r.length;i++)e=e*31+r.charCodeAt(i)>>>0;return Je[e%Je.length]}var xt=new Set(["Time","StartTime","EndTime","BigTime","OnTime","OffTime"]);function ee(r,t,e){return Math.min(e,Math.max(t,r))}function be(r){return"mode"in r}function Ze(r){return(r&6)===6?"sunrise":(r&10)===10?"sunset":r&2?"night":"day"}function Et(r,t){let e=t?.locale?.language;switch(r){case"mdi:moon-new":return c("schedule_card.moon_phase_new",e);case"mdi:moon-waxing-crescent":return c("schedule_card.moon_phase_waxing_crescent",e);case"mdi:moon-waxing-gibbous":return c("schedule_card.moon_phase_waxing_gibbous",e);case"mdi:moon-full":return c("schedule_card.moon_phase_full",e);case"mdi:moon-waning-gibbous":return c("schedule_card.moon_phase_waning_gibbous",e);case"mdi:moon-waning-crescent":return c("schedule_card.moon_phase_waning_crescent",e);default:return""}}function Qe(r){switch(r){case"sunrise":return c("schedule_card.period_sunrise");case"sunset":return c("schedule_card.period_sunset");case"night":return c("schedule_card.period_night");default:return c("schedule_card.period_day")}}function St(r){let t=Math.floor(r/60),e=r%60;return`${t}:${String(e).padStart(2,"0")}`}function kt(r){let t=r.locale?.time_format;if(t==="12hour"||t==="am_pm"||t==="12")return!0;if(t==="24hour"||t==="24")return!1;let e=t==="language"?r.locale?.language:void 0;return new Intl.DateTimeFormat(e,{hour:"numeric"}).resolvedOptions().hour12??!1}function et(r){let t=Number(r);return Number.isFinite(t)?String(Math.round(t)):r}function L(r){return r instanceof Error?r.message:String(r)}function ye(r){return!!r&&r.state!=="unavailable"&&r.state!=="unknown"}function tt(r,t){return t?Ve(r,t):`${r.getHours()}:${String(r.getMinutes()).padStart(2,"0")}`}function $e(r){return Object.entries(r.channel_entity_ids??{}).filter(t=>!!t[1])}function we(){return Date.now()-1440*60*1e3}function Pt(r,t,e){let i=[],n=new Date(r);for(n.setMinutes(0,0,0);n.getTime()<r||n.getHours()%e!==0;)n.setHours(n.getHours()+1);for(;n.getTime()<=t;)i.push(n.getTime()),n.setHours(n.getHours()+e);return i}var it=["Sinusoidal","Logarithmic","Linear"],At={day:1,night:3,sunrise:7,sunset:11};function xe(r,t){return r!=="Sync"?r:t===180?"AntiSync":"Sync"}function nt(r){return r==="AntiSync"?c("schedule_card.anti_sync"):r==="EcoSmartBack"?c("schedule_card.ecosmart_back"):r}function Tt(r){return r.flatMap(t=>t==="Sync"?["Sync","AntiSync"]:[t])}var g=class extends E{constructor(){super(...arguments);this._loading=!1;this._pendingLunarToggle=!1;this._channelHistoryByEntity={};this._historyLoading=!1;this._view="glance";this._scheduleLoading=!1;this._schedulePoints=[];this._savingSchedule=!1;this._saveScheduleSucceeded=!1;this._exportingMob=!1;this._importingMob=!1;this._editingIndex=null;this._isNewPoint=!1;this._otherPumps=[];this._countdown=new J(this)}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this._historyRefreshHandle),this._countdown.stop()}setConfig(e){if(!e||!e.device_id)throw new Error('vectra-studio-schedule-card: "device_id" is required (a light or pump device, never the Tank itself)');this._config=e,this._resolvedFor=void 0,this._group=void 0,this._error=void 0}getCardSize(){return this._group?.kind==="light"?6:4}getGridOptions(){return this._group?.kind==="light"?{columns:12,rows:7,min_columns:4,max_columns:12,min_rows:5,max_rows:10}:{columns:6,rows:4,min_columns:3,max_columns:12,min_rows:3,max_rows:6}}static getStubConfig(){return{device_id:""}}static getConfigForm(){return{schema:[{name:"device_id",required:!0,selector:{device:{integration:"vectra_studio"}}}],computeLabel:e=>e.name==="device_id"?c("editor.device_id"):void 0,computeHelper:e=>e.name==="device_id"?c("editor.device_id_helper"):void 0}}willUpdate(){!this.hass||!this._config||this._resolvedFor!==this._config.device_id&&this._resolveGroup()}async _resolveGroup(){let e=this._config.device_id;this._resolvedFor=e,this._loading=!0,this._error=void 0;try{let i=this.hass.devices?.[e];if(!i)throw new Error(c("schedule_card.device_not_found"));let n=i.via_device_id;if(!n)throw new Error(c("schedule_card.no_tank_found"));let o=await this.hass.callWS({type:"vectra_studio/resolve_schedule_groups",device_id:n}),a=o.groups.find(l=>l.members.some(s=>s.device_id===e));if(!a)throw new Error(c("schedule_card.group_not_found"));this._group=a,this._otherPumps=o.groups.filter(l=>l.kind==="pump").flatMap(l=>l.members).filter(l=>l.device_id!==e),clearInterval(this._historyRefreshHandle),a.kind==="light"&&(this._fetchChannelHistory(a),this._historyRefreshHandle=setInterval(()=>this._fetchChannelHistory(a),g.HISTORY_REFRESH_INTERVAL_MS))}catch(i){this._error=L(i),this._group=void 0}finally{this._loading=!1}}async _fetchChannelHistory(e){let i=e.members.flatMap(n=>Object.values(n.channel_entity_ids??{})).filter(n=>!!n);if(i.length!==0){this._historyLoading=!0;try{let n=await this.hass.callWS({type:"history/history_during_period",start_time:new Date(we()).toISOString(),entity_ids:i,no_attributes:!0,minimal_response:!0}),o={};for(let[a,l]of Object.entries(n))o[a]=l.map(s=>({t:(s.lu??s.lc??0)*1e3,v:Number(s.s)})).filter(s=>Number.isFinite(s.v));this._channelHistoryByEntity=o}catch{this._channelHistoryByEntity={}}finally{this._historyLoading=!1}}}_finishEditing(e){e&&this._isNewPoint&&this._editingIndex!=null&&(this._schedulePoints=this._schedulePoints.filter((i,n)=>n!==this._editingIndex)),this._editingIndex=null,this._workingPoint=void 0,this._isNewPoint=!1}_closeEdit(){this._finishEditing(!0),this._view="glance",this._saveScheduleError=void 0,this._saveScheduleSucceeded=!1}_startEditingPoint(e){this._editingIndex=e,this._isNewPoint=!1;let i=this._schedulePoints[e];this._workingPoint=be(i)?{...i,params:{...i.params}}:{...i,channels:{...i.channels}}}_cancelEditingPoint(){this._finishEditing(!0)}_saveEditingPoint(){if(this._editingIndex==null||!this._workingPoint)return;let e=[...this._schedulePoints];e[this._editingIndex]=this._workingPoint,this._schedulePoints=e,this._finishEditing(!1)}_deleteEditingPoint(){this._editingIndex!=null&&(this._schedulePoints=this._schedulePoints.filter((e,i)=>i!==this._editingIndex),this._finishEditing(!1))}_updateWorkingPointTime(e){this._workingPoint&&(this._workingPoint={...this._workingPoint,time_minutes:e})}_updateWorkingPointPeriod(e){this._workingPoint&&(this._workingPoint={...this._workingPoint,flags:At[e]})}_updateWorkingPumpMode(e){let i=this._workingPoint;if(!i||!this._group)return;let n=e==="AntiSync"?"Sync":e,o=e==="AntiSync"?180:n==="Sync"||n==="EcoSmartBack"?0:void 0,a=this._group.mode_params?.[n]??[],l={};for(let s of a)s==="PhaseShift"&&o!==void 0?l[s]=o:s in i.params?l[s]=i.params[s]:s==="RampType"?l[s]=it[0]:s==="ParentSerial"?l[s]=this._otherPumps[0]?.serial??"":l[s]=this._defaultParamValue(n,s);this._workingPoint={...i,mode:n,params:l}}_updateWorkingPumpParam(e,i){let n=this._workingPoint;n&&(this._workingPoint={...n,params:{...n.params,[e]:i}})}async _openEdit(){this._view="edit",this._scheduleLoading=!0,this._scheduleError=void 0;try{let e=await this.hass.callWS({type:"vectra_studio/read_schedule_group",device_id:this._config.device_id});this._schedulePoints=e.points}catch(e){this._scheduleError=L(e),this._schedulePoints=[]}finally{this._scheduleLoading=!1}}async _saveScheduleToDevice(){this._savingSchedule=!0,this._saveScheduleError=void 0,this._saveScheduleSucceeded=!1;try{let e=this._schedulePoints.map(i=>be(i)?{...i,flags:1}:i);await this.hass.callService("vectra_studio","write_schedule_group",{device_id:this._config.device_id,points:e}),this._saveScheduleSucceeded=!0,setTimeout(()=>{this._saveScheduleSucceeded=!1},4e3)}catch(e){this._saveScheduleError=L(e)}finally{this._savingSchedule=!1}}async _exportMob(){this._exportingMob=!0,this._mobError=void 0;try{let e=await this.hass.callWS({type:"vectra_studio/export_schedule_group_mob",device_id:this._config.device_id}),i=new Blob([JSON.stringify(e.mob,null,2)],{type:"application/json"}),n=URL.createObjectURL(i),o=document.createElement("a");o.href=n,o.download=`${this._config.device_id}.mob`,o.click(),URL.revokeObjectURL(n)}catch(e){this._mobError=L(e)}finally{this._exportingMob=!1}}_triggerMobFilePicker(){this._mobError=void 0,this.shadowRoot?.querySelector(".mob-file-input")?.click()}async _handleMobFileSelected(e){let i=e.target,n=i.files?.[0];if(i.value="",!!n){if(!n.name.toLowerCase().endsWith(".mob")){this._mobError=c("schedule_card.mob_wrong_extension");return}this._importingMob=!0,this._mobError=void 0;try{let o=await n.text(),a;try{a=JSON.parse(o)}catch{throw new Error(c("schedule_card.mob_invalid_json"))}let l=await this.hass.callWS({type:"vectra_studio/parse_schedule_mob",device_id:this._config.device_id,mob:a});this._schedulePoints=l.points,this._finishEditing(!1)}catch(o){this._mobError=L(o)}finally{this._importingMob=!1}}}_activeSceneState(e){let i=e?.scene_entity_id?this.hass.states[e.scene_entity_id]:void 0;return i&&i.state!=="None"&&i.state!=="unavailable"?i:void 0}_renderSceneBanner(){let e=this._activeSceneState(this._group);if(this._countdown.sync(!!e?.attributes.ends_at),!e)return h;let i=Xe(e.attributes);return d`
+var Ee=Object.defineProperty;var st=Object.getOwnPropertyDescriptor;var ct=(r,t)=>{for(var e in t)Ee(r,e,{get:t[e],enumerable:!0})};var f=(r,t,e,n)=>{for(var i=n>1?void 0:n?st(t,e):t,a=r.length-1,o;a>=0;a--)(o=r[a])&&(i=(n?o(t,e,i):o(i))||i);return n&&i&&Ee(t,e,i),i};var j=window,W=j.ShadowRoot&&(j.ShadyCSS===void 0||j.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,ne=Symbol(),Pe=new WeakMap,I=class{constructor(t,e,n){if(this._$cssResult$=!0,n!==ne)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e}get styleSheet(){let t=this.o,e=this.t;if(W&&t===void 0){let n=e!==void 0&&e.length===1;n&&(t=Pe.get(e)),t===void 0&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),n&&Pe.set(e,t))}return t}toString(){return this.cssText}},B=r=>new I(typeof r=="string"?r:r+"",void 0,ne),ie=(r,...t)=>{let e=r.length===1?r[0]:t.reduce(((n,i,a)=>n+(o=>{if(o._$cssResult$===!0)return o.cssText;if(typeof o=="number")return o;throw Error("Value passed to 'css' function must be a 'css' function result: "+o+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(i)+r[a+1]),r[0]);return new I(e,r,ne)},re=(r,t)=>{W?r.adoptedStyleSheets=t.map((e=>e instanceof CSSStyleSheet?e:e.styleSheet)):t.forEach((e=>{let n=document.createElement("style"),i=j.litNonce;i!==void 0&&n.setAttribute("nonce",i),n.textContent=e.cssText,r.appendChild(n)}))},G=W?r=>r:r=>r instanceof CSSStyleSheet?(t=>{let e="";for(let n of t.cssRules)e+=n.cssText;return B(e)})(r):r;var ae,V=window,Ae=V.trustedTypes,lt=Ae?Ae.emptyScript:"",Te=V.reactiveElementPolyfillSupport,se={toAttribute(r,t){switch(t){case Boolean:r=r?lt:null;break;case Object:case Array:r=r==null?r:JSON.stringify(r)}return r},fromAttribute(r,t){let e=r;switch(t){case Boolean:e=r!==null;break;case Number:e=r===null?null:Number(r);break;case Object:case Array:try{e=JSON.parse(r)}catch{e=null}}return e}},qe=(r,t)=>t!==r&&(t==t||r==r),oe={attribute:!0,type:String,converter:se,reflect:!1,hasChanged:qe},ce="finalized",w=class extends HTMLElement{constructor(){super(),this._$Ei=new Map,this.isUpdatePending=!1,this.hasUpdated=!1,this._$El=null,this._$Eu()}static addInitializer(t){var e;this.finalize(),((e=this.h)!==null&&e!==void 0?e:this.h=[]).push(t)}static get observedAttributes(){this.finalize();let t=[];return this.elementProperties.forEach(((e,n)=>{let i=this._$Ep(n,e);i!==void 0&&(this._$Ev.set(i,n),t.push(i))})),t}static createProperty(t,e=oe){if(e.state&&(e.attribute=!1),this.finalize(),this.elementProperties.set(t,e),!e.noAccessor&&!this.prototype.hasOwnProperty(t)){let n=typeof t=="symbol"?Symbol():"__"+t,i=this.getPropertyDescriptor(t,n,e);i!==void 0&&Object.defineProperty(this.prototype,t,i)}}static getPropertyDescriptor(t,e,n){return{get(){return this[e]},set(i){let a=this[t];this[e]=i,this.requestUpdate(t,a,n)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)||oe}static finalize(){if(this.hasOwnProperty(ce))return!1;this[ce]=!0;let t=Object.getPrototypeOf(this);if(t.finalize(),t.h!==void 0&&(this.h=[...t.h]),this.elementProperties=new Map(t.elementProperties),this._$Ev=new Map,this.hasOwnProperty("properties")){let e=this.properties,n=[...Object.getOwnPropertyNames(e),...Object.getOwnPropertySymbols(e)];for(let i of n)this.createProperty(i,e[i])}return this.elementStyles=this.finalizeStyles(this.styles),!0}static finalizeStyles(t){let e=[];if(Array.isArray(t)){let n=new Set(t.flat(1/0).reverse());for(let i of n)e.unshift(G(i))}else t!==void 0&&e.push(G(t));return e}static _$Ep(t,e){let n=e.attribute;return n===!1?void 0:typeof n=="string"?n:typeof t=="string"?t.toLowerCase():void 0}_$Eu(){var t;this._$E_=new Promise((e=>this.enableUpdating=e)),this._$AL=new Map,this._$Eg(),this.requestUpdate(),(t=this.constructor.h)===null||t===void 0||t.forEach((e=>e(this)))}addController(t){var e,n;((e=this._$ES)!==null&&e!==void 0?e:this._$ES=[]).push(t),this.renderRoot!==void 0&&this.isConnected&&((n=t.hostConnected)===null||n===void 0||n.call(t))}removeController(t){var e;(e=this._$ES)===null||e===void 0||e.splice(this._$ES.indexOf(t)>>>0,1)}_$Eg(){this.constructor.elementProperties.forEach(((t,e)=>{this.hasOwnProperty(e)&&(this._$Ei.set(e,this[e]),delete this[e])}))}createRenderRoot(){var t;let e=(t=this.shadowRoot)!==null&&t!==void 0?t:this.attachShadow(this.constructor.shadowRootOptions);return re(e,this.constructor.elementStyles),e}connectedCallback(){var t;this.renderRoot===void 0&&(this.renderRoot=this.createRenderRoot()),this.enableUpdating(!0),(t=this._$ES)===null||t===void 0||t.forEach((e=>{var n;return(n=e.hostConnected)===null||n===void 0?void 0:n.call(e)}))}enableUpdating(t){}disconnectedCallback(){var t;(t=this._$ES)===null||t===void 0||t.forEach((e=>{var n;return(n=e.hostDisconnected)===null||n===void 0?void 0:n.call(e)}))}attributeChangedCallback(t,e,n){this._$AK(t,n)}_$EO(t,e,n=oe){var i;let a=this.constructor._$Ep(t,n);if(a!==void 0&&n.reflect===!0){let o=(((i=n.converter)===null||i===void 0?void 0:i.toAttribute)!==void 0?n.converter:se).toAttribute(e,n.type);this._$El=t,o==null?this.removeAttribute(a):this.setAttribute(a,o),this._$El=null}}_$AK(t,e){var n;let i=this.constructor,a=i._$Ev.get(t);if(a!==void 0&&this._$El!==a){let o=i.getPropertyOptions(a),c=typeof o.converter=="function"?{fromAttribute:o.converter}:((n=o.converter)===null||n===void 0?void 0:n.fromAttribute)!==void 0?o.converter:se;this._$El=a,this[a]=c.fromAttribute(e,o.type),this._$El=null}}requestUpdate(t,e,n){let i=!0;t!==void 0&&(((n=n||this.constructor.getPropertyOptions(t)).hasChanged||qe)(this[t],e)?(this._$AL.has(t)||this._$AL.set(t,e),n.reflect===!0&&this._$El!==t&&(this._$EC===void 0&&(this._$EC=new Map),this._$EC.set(t,n))):i=!1),!this.isUpdatePending&&i&&(this._$E_=this._$Ej())}async _$Ej(){this.isUpdatePending=!0;try{await this._$E_}catch(e){Promise.reject(e)}let t=this.scheduleUpdate();return t!=null&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){var t;if(!this.isUpdatePending)return;this.hasUpdated,this._$Ei&&(this._$Ei.forEach(((i,a)=>this[a]=i)),this._$Ei=void 0);let e=!1,n=this._$AL;try{e=this.shouldUpdate(n),e?(this.willUpdate(n),(t=this._$ES)===null||t===void 0||t.forEach((i=>{var a;return(a=i.hostUpdate)===null||a===void 0?void 0:a.call(i)})),this.update(n)):this._$Ek()}catch(i){throw e=!1,this._$Ek(),i}e&&this._$AE(n)}willUpdate(t){}_$AE(t){var e;(e=this._$ES)===null||e===void 0||e.forEach((n=>{var i;return(i=n.hostUpdated)===null||i===void 0?void 0:i.call(n)})),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$Ek(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$E_}shouldUpdate(t){return!0}update(t){this._$EC!==void 0&&(this._$EC.forEach(((e,n)=>this._$EO(n,this[n],e))),this._$EC=void 0),this._$Ek()}updated(t){}firstUpdated(t){}};w[ce]=!0,w.elementProperties=new Map,w.elementStyles=[],w.shadowRootOptions={mode:"open"},Te?.({ReactiveElement:w}),((ae=V.reactiveElementVersions)!==null&&ae!==void 0?ae:V.reactiveElementVersions=[]).push("1.6.3");var le,K=window,T=K.trustedTypes,Me=T?T.createPolicy("lit-html",{createHTML:r=>r}):void 0,ue="$lit$",$=`lit$${(Math.random()+"").slice(9)}$`,De="?"+$,dt=`<${De}>`,P=document,H=()=>P.createComment(""),C=r=>r===null||typeof r!="object"&&typeof r!="function",Oe=Array.isArray,ut=r=>Oe(r)||typeof r?.[Symbol.iterator]=="function",de=`[ 	
+\f\r]`,R=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,Ne=/-->/g,Le=/>/g,S=RegExp(`>|${de}(?:([^\\s"'>=/]+)(${de}*=${de}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`,"g"),Ie=/'/g,Re=/"/g,Fe=/^(?:script|style|textarea|title)$/i,ze=r=>(t,...e)=>({_$litType$:r,strings:t,values:e}),d=ze(1),Y=ze(2),A=Symbol.for("lit-noChange"),h=Symbol.for("lit-nothing"),He=new WeakMap,E=P.createTreeWalker(P,129,null,!1);function Ue(r,t){if(!Array.isArray(r)||!r.hasOwnProperty("raw"))throw Error("invalid template strings array");return Me!==void 0?Me.createHTML(t):t}var ht=(r,t)=>{let e=r.length-1,n=[],i,a=t===2?"<svg>":"",o=R;for(let c=0;c<e;c++){let s=r[c],u,p,v=-1,m=0;for(;m<s.length&&(o.lastIndex=m,p=o.exec(s),p!==null);)m=o.lastIndex,o===R?p[1]==="!--"?o=Ne:p[1]!==void 0?o=Le:p[2]!==void 0?(Fe.test(p[2])&&(i=RegExp("</"+p[2],"g")),o=S):p[3]!==void 0&&(o=S):o===S?p[0]===">"?(o=i??R,v=-1):p[1]===void 0?v=-2:(v=o.lastIndex-p[2].length,u=p[1],o=p[3]===void 0?S:p[3]==='"'?Re:Ie):o===Re||o===Ie?o=S:o===Ne||o===Le?o=R:(o=S,i=void 0);let b=o===S&&r[c+1].startsWith("/>")?" ":"";a+=o===R?s+dt:v>=0?(n.push(u),s.slice(0,v)+ue+s.slice(v)+$+b):s+$+(v===-2?(n.push(void 0),c):b)}return[Ue(r,a+(r[e]||"<?>")+(t===2?"</svg>":"")),n]},D=class r{constructor({strings:t,_$litType$:e},n){let i;this.parts=[];let a=0,o=0,c=t.length-1,s=this.parts,[u,p]=ht(t,e);if(this.el=r.createElement(u,n),E.currentNode=this.el.content,e===2){let v=this.el.content,m=v.firstChild;m.remove(),v.append(...m.childNodes)}for(;(i=E.nextNode())!==null&&s.length<c;){if(i.nodeType===1){if(i.hasAttributes()){let v=[];for(let m of i.getAttributeNames())if(m.endsWith(ue)||m.startsWith($)){let b=p[o++];if(v.push(m),b!==void 0){let y=i.getAttribute(b.toLowerCase()+ue).split($),x=/([.?@])?(.*)/.exec(b);s.push({type:1,index:a,name:x[2],strings:y,ctor:x[1]==="."?pe:x[1]==="?"?me:x[1]==="@"?ge:M})}else s.push({type:6,index:a})}for(let m of v)i.removeAttribute(m)}if(Fe.test(i.tagName)){let v=i.textContent.split($),m=v.length-1;if(m>0){i.textContent=T?T.emptyScript:"";for(let b=0;b<m;b++)i.append(v[b],H()),E.nextNode(),s.push({type:2,index:++a});i.append(v[m],H())}}}else if(i.nodeType===8)if(i.data===De)s.push({type:2,index:a});else{let v=-1;for(;(v=i.data.indexOf($,v+1))!==-1;)s.push({type:7,index:a}),v+=$.length-1}a++}}static createElement(t,e){let n=P.createElement("template");return n.innerHTML=t,n}};function q(r,t,e=r,n){var i,a,o,c;if(t===A)return t;let s=n!==void 0?(i=e._$Co)===null||i===void 0?void 0:i[n]:e._$Cl,u=C(t)?void 0:t._$litDirective$;return s?.constructor!==u&&((a=s?._$AO)===null||a===void 0||a.call(s,!1),u===void 0?s=void 0:(s=new u(r),s._$AT(r,e,n)),n!==void 0?((o=(c=e)._$Co)!==null&&o!==void 0?o:c._$Co=[])[n]=s:e._$Cl=s),s!==void 0&&(t=q(r,s._$AS(r,t.values),s,n)),t}var he=class{constructor(t,e){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=e}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){var e;let{el:{content:n},parts:i}=this._$AD,a=((e=t?.creationScope)!==null&&e!==void 0?e:P).importNode(n,!0);E.currentNode=a;let o=E.nextNode(),c=0,s=0,u=i[0];for(;u!==void 0;){if(c===u.index){let p;u.type===2?p=new O(o,o.nextSibling,this,t):u.type===1?p=new u.ctor(o,u.name,u.strings,this,t):u.type===6&&(p=new ve(o,this,t)),this._$AV.push(p),u=i[++s]}c!==u?.index&&(o=E.nextNode(),c++)}return E.currentNode=P,a}v(t){let e=0;for(let n of this._$AV)n!==void 0&&(n.strings!==void 0?(n._$AI(t,n,e),e+=n.strings.length-2):n._$AI(t[e])),e++}},O=class r{constructor(t,e,n,i){var a;this.type=2,this._$AH=h,this._$AN=void 0,this._$AA=t,this._$AB=e,this._$AM=n,this.options=i,this._$Cp=(a=i?.isConnected)===null||a===void 0||a}get _$AU(){var t,e;return(e=(t=this._$AM)===null||t===void 0?void 0:t._$AU)!==null&&e!==void 0?e:this._$Cp}get parentNode(){let t=this._$AA.parentNode,e=this._$AM;return e!==void 0&&t?.nodeType===11&&(t=e.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,e=this){t=q(this,t,e),C(t)?t===h||t==null||t===""?(this._$AH!==h&&this._$AR(),this._$AH=h):t!==this._$AH&&t!==A&&this._(t):t._$litType$!==void 0?this.g(t):t.nodeType!==void 0?this.$(t):ut(t)?this.T(t):this._(t)}k(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}$(t){this._$AH!==t&&(this._$AR(),this._$AH=this.k(t))}_(t){this._$AH!==h&&C(this._$AH)?this._$AA.nextSibling.data=t:this.$(P.createTextNode(t)),this._$AH=t}g(t){var e;let{values:n,_$litType$:i}=t,a=typeof i=="number"?this._$AC(t):(i.el===void 0&&(i.el=D.createElement(Ue(i.h,i.h[0]),this.options)),i);if(((e=this._$AH)===null||e===void 0?void 0:e._$AD)===a)this._$AH.v(n);else{let o=new he(a,this),c=o.u(this.options);o.v(n),this.$(c),this._$AH=o}}_$AC(t){let e=He.get(t.strings);return e===void 0&&He.set(t.strings,e=new D(t)),e}T(t){Oe(this._$AH)||(this._$AH=[],this._$AR());let e=this._$AH,n,i=0;for(let a of t)i===e.length?e.push(n=new r(this.k(H()),this.k(H()),this,this.options)):n=e[i],n._$AI(a),i++;i<e.length&&(this._$AR(n&&n._$AB.nextSibling,i),e.length=i)}_$AR(t=this._$AA.nextSibling,e){var n;for((n=this._$AP)===null||n===void 0||n.call(this,!1,!0,e);t&&t!==this._$AB;){let i=t.nextSibling;t.remove(),t=i}}setConnected(t){var e;this._$AM===void 0&&(this._$Cp=t,(e=this._$AP)===null||e===void 0||e.call(this,t))}},M=class{constructor(t,e,n,i,a){this.type=1,this._$AH=h,this._$AN=void 0,this.element=t,this.name=e,this._$AM=i,this.options=a,n.length>2||n[0]!==""||n[1]!==""?(this._$AH=Array(n.length-1).fill(new String),this.strings=n):this._$AH=h}get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}_$AI(t,e=this,n,i){let a=this.strings,o=!1;if(a===void 0)t=q(this,t,e,0),o=!C(t)||t!==this._$AH&&t!==A,o&&(this._$AH=t);else{let c=t,s,u;for(t=a[0],s=0;s<a.length-1;s++)u=q(this,c[n+s],e,s),u===A&&(u=this._$AH[s]),o||(o=!C(u)||u!==this._$AH[s]),u===h?t=h:t!==h&&(t+=(u??"")+a[s+1]),this._$AH[s]=u}o&&!i&&this.j(t)}j(t){t===h?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}},pe=class extends M{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===h?void 0:t}},pt=T?T.emptyScript:"",me=class extends M{constructor(){super(...arguments),this.type=4}j(t){t&&t!==h?this.element.setAttribute(this.name,pt):this.element.removeAttribute(this.name)}},ge=class extends M{constructor(t,e,n,i,a){super(t,e,n,i,a),this.type=5}_$AI(t,e=this){var n;if((t=(n=q(this,t,e,0))!==null&&n!==void 0?n:h)===A)return;let i=this._$AH,a=t===h&&i!==h||t.capture!==i.capture||t.once!==i.once||t.passive!==i.passive,o=t!==h&&(i===h||a);a&&this.element.removeEventListener(this.name,this,i),o&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){var e,n;typeof this._$AH=="function"?this._$AH.call((n=(e=this.options)===null||e===void 0?void 0:e.host)!==null&&n!==void 0?n:this.element,t):this._$AH.handleEvent(t)}},ve=class{constructor(t,e,n){this.element=t,this.type=6,this._$AN=void 0,this._$AM=e,this.options=n}get _$AU(){return this._$AM._$AU}_$AI(t){q(this,t)}};var Ce=K.litHtmlPolyfillSupport;Ce?.(D,O),((le=K.litHtmlVersions)!==null&&le!==void 0?le:K.litHtmlVersions=[]).push("2.8.0");var je=(r,t,e)=>{var n,i;let a=(n=e?.renderBefore)!==null&&n!==void 0?n:t,o=a._$litPart$;if(o===void 0){let c=(i=e?.renderBefore)!==null&&i!==void 0?i:null;a._$litPart$=o=new O(t.insertBefore(H(),c),c,void 0,e??{})}return o._$AI(r),o};var fe,_e;var k=class extends w{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){var t,e;let n=super.createRenderRoot();return(t=(e=this.renderOptions).renderBefore)!==null&&t!==void 0||(e.renderBefore=n.firstChild),n}update(t){let e=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=je(e,this.renderRoot,this.renderOptions)}connectedCallback(){var t;super.connectedCallback(),(t=this._$Do)===null||t===void 0||t.setConnected(!0)}disconnectedCallback(){var t;super.disconnectedCallback(),(t=this._$Do)===null||t===void 0||t.setConnected(!1)}render(){return A}};k.finalized=!0,k._$litElement$=!0,(fe=globalThis.litElementHydrateSupport)===null||fe===void 0||fe.call(globalThis,{LitElement:k});var We=globalThis.litElementPolyfillSupport;We?.({LitElement:k});((_e=globalThis.litElementVersions)!==null&&_e!==void 0?_e:globalThis.litElementVersions=[]).push("3.3.3");var Be=B(`/* Aquarium Studio 0.2.0. Layout and device behavior stay with each component. */
+:host {
+  --aq-background:#f3f7f8;--aq-surface:#ffffff;--aq-text:#17323a;--aq-muted:#526970;
+  --aq-accent:#087b85;--aq-on-accent:#ffffff;--aq-border:#d4e1e5;
+  --aq-success:#176b50;--aq-warning:#805000;--aq-danger:#b52e43;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:host(:not([data-aquarium-theme="light"])) {
+  --aq-background:#0b151b;--aq-surface:#12232c;--aq-text:#eaf3f5;--aq-muted:#a1b4bc;
+  --aq-accent:#59d6cf;--aq-on-accent:#0b151b;--aq-border:#34505c;
+  --aq-success:#76d5b0;--aq-warning:#f5c56b;--aq-danger:#ff9bab;color-scheme:dark;
+}}
+:host([data-aquarium-theme="dark"]) {
+  --aq-background:#0b151b;--aq-surface:#12232c;--aq-text:#eaf3f5;--aq-muted:#a1b4bc;
+  --aq-accent:#59d6cf;--aq-on-accent:#0b151b;--aq-border:#34505c;
+  --aq-success:#76d5b0;--aq-warning:#f5c56b;--aq-danger:#ff9bab;color-scheme:dark;
+}
+:host {
+  --aq-bg:var(--primary-background-color,var(--aq-background));
+  --aq-card:var(--card-background-color,var(--aq-surface));
+  --aq-fg:var(--primary-text-color,var(--aq-text));
+  --aq-secondary:var(--secondary-text-color,var(--aq-muted));
+  --reef:var(--aq-accent);--ink:var(--aq-fg);--text:var(--aq-fg);
+  --muted:var(--aq-secondary);--sub:var(--aq-secondary);--blue:var(--aq-accent);
+  --line:var(--aq-border);--card:var(--aq-card);
+  display:block;color:var(--aq-fg);background:var(--aq-bg);
+  font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+.app,main{background:var(--aq-bg)}
+header,.head{background:var(--aq-bg);border-color:var(--aq-border);color:var(--aq-fg)}
+main{max-width:1280px;margin-inline:auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:650}
+h2,.card h2,.box h2,.panel h2{font-size:18px;line-height:1.35;letter-spacing:-.015em;font-weight:650}
+h3{font-size:15px}.eyebrow,.brand small{color:var(--aq-accent);font-size:13px;letter-spacing:.1em}
+p,small,footer,.muted,.subtle,.intro,.section-note,.hero-caption,
+.metric small,.metric-head,.metric-foot,.value small,.metric .value small,
+.toolbar label,.field,.range,.range-label,.active-scene,.chart h3 small,
+.dial small,.dial-inner small,.range-row small,.mode-note span,.firmware-lamp dt{
+  color:var(--aq-secondary);font-size:13px;line-height:1.5;
+}
+.card,.panel,.box,.metric,.editor,article,ha-card,.control-tile,.summary,.transfer-card{
+  color:var(--aq-fg);background:var(--aq-card);border:1px solid var(--aq-border);
+  border-radius:16px;box-shadow:none;backdrop-filter:none;
+}
+.metric:before{background:var(--aq-accent)}
+.value,.aq-value,.dial b,.dial-value,.summary-number{color:var(--aq-fg);font-variant-numeric:tabular-nums;font-weight:650}
+.value{font-size:36px;letter-spacing:-.025em}.summary .eyebrow{color:var(--aq-accent)}.summary .subtle{color:var(--aq-secondary)}
+button,select,input:not([type=range]):not([type=checkbox]):not([type=radio]){
+  min-height:44px;border:1px solid var(--aq-border);border-radius:10px;
+  background:var(--aq-card);color:var(--aq-fg);font:inherit;padding:10px 14px;
+}
+button{font-size:14px;font-weight:600;box-shadow:none}
+button:hover:enabled{background:var(--aq-bg);border-color:var(--aq-accent);transform:none}
+button.primary,.tabs button[aria-pressed=true],.tabs .selected,.period .active{
+  color:var(--aq-on-accent);background:var(--aq-accent);border-color:var(--aq-accent);box-shadow:none;
+}
+button.primary:hover:enabled{color:var(--aq-on-accent);background:var(--aq-accent)}
+.secondary,.tabs,.period{background:var(--aq-bg);border-color:var(--aq-border)}
+.tabs button{color:var(--aq-secondary);background:transparent}
+.tabs button[aria-pressed=true],.tabs button.selected{color:var(--aq-on-accent);background:var(--aq-accent)}
+nav{border-color:var(--aq-border)}nav .active{color:var(--aq-accent);border-color:var(--aq-accent)}
+.point-list button[aria-pressed=true]{background:var(--aq-bg);color:var(--aq-accent);border-color:var(--aq-accent)}
+button:disabled,select:disabled,input:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:3px solid var(--aq-accent);outline-offset:3px;
+}
+input[type=range]{accent-color:var(--c,var(--aq-accent));min-height:44px}
+:host(jebao-studio-panel) input[type=range]{height:44px;background:transparent}
+:host(jebao-studio-panel) input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:linear-gradient(90deg,var(--aq-accent) var(--value),var(--aq-border) var(--value))}
+:host(jebao-studio-panel) input[type=range]::-webkit-slider-thumb{margin-top:-7.5px}
+:host(jebao-studio-panel) input[type=range]::-moz-range-track{height:5px;border-radius:8px;background:var(--aq-border)}
+input[type=checkbox],input[type=radio]{accent-color:var(--aq-accent)}
+.control-label,.range-label,.mode-picker{color:var(--aq-fg)}
+.control-label output,.control-label>span:last-child{color:var(--aq-accent)}
+.pill,.tag,.badge,.status,.mode-note,.studio-item,.metric,.entity-code,details,.group-member{
+  background:var(--aq-card);border-color:var(--aq-border);color:var(--aq-fg);
+}
+.pill.live,.status,.mode-note strong,.entity-code{color:var(--aq-accent)}
+.group-member:has(:checked){background:var(--aq-bg);border-color:var(--aq-accent)}
+.notice,.offline-note,.update-note,.empty{background:var(--aq-bg);border-color:var(--aq-border);color:var(--aq-secondary)}
+.notice:not(:empty){background:var(--aq-bg);border-color:var(--aq-warning);color:var(--aq-warning)}
+.danger,.destructive,.error,.notice.error,.log .error{background:var(--aq-card);color:var(--aq-danger);border-color:var(--aq-danger)}
+.disabled-note,.log .warning{color:var(--aq-warning)!important}
+.dial{background:conic-gradient(from 225deg,var(--aq-accent) calc(var(--level)*2.7deg),var(--aq-border) 0deg,var(--aq-border) 270deg,transparent 270deg)}
+.dial:before{background:var(--aq-card)}.track{background:var(--aq-border)}
+.grid line{stroke:var(--aq-border)}.grid text,.axis text{fill:var(--aq-secondary)}
+.range,.legend,.log time,.firmware-lamp summary small{font-size:13px;color:var(--aq-secondary)}
+.log,.log li,.control-area,.mode-picker,.chart,.edit-grid,.slider,.save-actions,.firmware-lamp .fw-detail{border-color:var(--aq-border)}
+.transfer-overlay{background:color-mix(in srgb,var(--aq-background) 88%,transparent)}
+.transfer-card p{color:var(--aq-secondary)}.transfer-spinner{border-color:var(--aq-border);border-top-color:var(--aq-accent)}
+.empty-chart,.bottom p,.bottom small,.wave-note,footer,.field,.check,.device label,.toolbar label{font-size:13px}
+summary{min-height:44px;align-content:center;color:var(--aq-fg)}
+details.actions{display:block}
+@media(max-width:599px){main{padding-inline:16px}.card,.panel,.box,.metric,.editor,article{padding:16px;border-radius:16px}.form-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+`);function Ge(r,t){typeof t=="boolean"?r.setAttribute("data-aquarium-theme",t?"dark":"light"):r.removeAttribute("data-aquarium-theme")}var Ve=r=>t=>typeof t=="function"?((e,n)=>(customElements.define(e,n),n))(r,t):((e,n)=>{let{kind:i,elements:a}=n;return{kind:i,elements:a,finisher(o){customElements.define(e,o)}}})(r,t);var mt=(r,t)=>t.kind==="method"&&t.descriptor&&!("value"in t.descriptor)?{...t,finisher(e){e.createProperty(t.key,r)}}:{kind:"field",key:Symbol(),placement:"own",descriptor:{},originalKey:t.key,initializer(){typeof t.initializer=="function"&&(this[t.key]=t.initializer.call(this))},finisher(e){e.createProperty(t.key,r)}},gt=(r,t,e)=>{t.constructor.createProperty(e,r)};function X(r){return(t,e)=>e!==void 0?gt(r,t,e):mt(r,t)}function _(r){return X({...r,state:!0})}var be,pn=((be=window.HTMLSlotElement)===null||be===void 0?void 0:be.prototype.assignedElements)!=null?(r,t)=>r.assignedElements(t):(r,t)=>r.assignedNodes(t).filter((e=>e.nodeType===Node.ELEMENT_NODE));var Ke,N;(function(r){r.language="language",r.system="system",r.comma_decimal="comma_decimal",r.decimal_comma="decimal_comma",r.space_comma="space_comma",r.none="none"})(Ke||(Ke={})),(function(r){r.language="language",r.system="system",r.am_pm="12",r.twenty_four="24"})(N||(N={}));var vt=function(r){if(r.time_format===N.language||r.time_format===N.system){var t=r.time_format===N.language?r.language:void 0,e=new Date().toLocaleString(t);return e.includes("AM")||e.includes("PM")}return r.time_format===N.am_pm};var Ye=function(r,t){return ft(t).format(r)},ft=function(r){return new Intl.DateTimeFormat(r.language,{hour:"numeric",minute:"2-digit",hour12:vt(r)})};var z={};ct(z,{default:()=>xt,editor:()=>_t,scene_card:()=>bt,schedule_card:()=>yt});var _t={entity:"Scene selection entity",entity_helper:"The select.*_scene_selection entity for the tank this card should control.",device_id:"Light or pump device",device_id_helper:"Any one light or pump in the schedule group this card should show -- never the Tank device itself."},bt={title:"Scene",running_normal_schedule:"Running the normal schedule.",active_suffix:"active",remaining_suffix:"remaining",normal_schedule_tile:"Normal schedule",entity_not_found:"Entity not found:"},yt={loading:"Loading\u2026",device_not_found:"This device could not be found.",no_tank_found:"This device isn't linked to a Mobius tank.",group_not_found:"Couldn't find this device's own schedule group.",light_title:"Light Schedule",pump_title:"Pump Schedule",lunar_phases_active:"Lunar phases active",lunar_enable:"Enable moon cycle tracking",lunar_disable:"Disable moon cycle tracking",moon_phase_new:"New Moon",moon_phase_waxing_crescent:"Waxing Crescent",moon_phase_waxing_gibbous:"Waxing Gibbous",moon_phase_full:"Full Moon",moon_phase_waning_gibbous:"Waning Gibbous",moon_phase_waning_crescent:"Waning Crescent",scene_running_instead:"is running instead of the schedule",remaining_suffix:"remaining",speed_not_reliable:"speed (flow reading not reliable on this device)",no_flow_data:"No flow or speed data available.",currently_running:"Currently running",edit_schedule:"Edit schedule",is_unavailable:"is unavailable.",are_unavailable:"are unavailable.",no_channel_data:"No channel data available -- every light in this group is currently unavailable.",overall_intensity:"Overall intensity",loading_history:"Loading history\u2026",no_history_yet:"No history recorded yet today.",back:"Back",period_day:"Day",period_night:"Night",period_sunrise:"Sunrise",period_sunset:"Sunset",time:"Time",period:"Period",mode:"Mode",cancel:"Cancel",save:"Save",parent_pump:"Parent pump",no_other_pumps:"No other pumps found on this tank.",anti_sync:"Anti-Sync",ecosmart_back:"EcoSmart Back",reverse_hint:"A negative value reverses rotation direction, on pumps that support it.",schedule_saved:"Schedule saved.",saving_schedule:"Saving\u2026",save_schedule:"Save schedule to device",app_cache_note:"The Mobius app keeps its own copy of the schedule and won't show changes made here. To bring it up to date, download the .mob file after saving and import it in the app.",mixed_channels_note:"These lights don't all have the same channels; each is sent only the channels it has.",add_point:"Add point",delete:"Delete",variance_none:"None",variance_low:"Low",variance_medium:"Medium",variance_high:"High",download_mob:"Download .mob",exporting_mob:"Exporting\u2026",load_mob:"Load .mob",importing_mob:"Loading\u2026",mob_wrong_extension:"Please choose a .mob file.",mob_invalid_json:"This file doesn't look like a valid .mob file.",seconds_unit:"s"},xt={editor:_t,scene_card:bt,schedule_card:yt};var wt={en:z};function Xe(r,t){let e=t.split(".").reduce((n,i)=>n&&typeof n=="object"?n[i]:void 0,r);return typeof e=="string"?e:void 0}function l(r,t){let e=(t||(typeof navigator<"u"?navigator.language:"en")).split("-")[0].toLowerCase(),n=wt[e]??z;return Xe(n,r)??Xe(z,r)??r}function Je(r){let t=Math.floor(r/60),e=r%60;return`${t}:${String(e).padStart(2,"0")}`}function Ze(r,t=Date.now()){let e=typeof r.ends_at=="string"?Date.parse(r.ends_at):NaN;if(!Number.isNaN(e))return Math.max(0,Math.round((e-t)/1e3));let n=r.duration_remaining_seconds;return typeof n=="number"?n:void 0}var Z=class{constructor(t){this._host=t}sync(t){t&&this._handle===void 0?this._handle=setInterval(()=>this._host.requestUpdate(),1e3):t||this.stop()}stop(){this._handle!==void 0&&(clearInterval(this._handle),this._handle=void 0)}};function $t(r){return r.length<=1?r[0]||"":r.length===2?`${r[0]} and ${r[1]}`:`${r.slice(0,-1).join(", ")}, and ${r[r.length-1]}`}var Q=600,ee=200,kt={coolwhite:"#d6ecff",blue:"#2f6fed",royalblue:"#4169e1",green:"#43a047",red:"#e53935",uv:"#9400d3",warmwhite:"#ffe0b2",violet:"#8a2be2",deepblue:"#1a237e",deepred:"#b71c1c",neutralwhite:"#f5f5dc",yellow:"#fdd835",amber:"#ffb300",farred:"#4a0000",moonlight:"#7986cb",moonlightwhite:"#c5cae9",moonlightblue:"#5c6bc0",cyan:"#00bcd4",lime:"#c0ca33",blueandwhite:"#90a4ae",redandwhite:"#ef9a9a",uv_plus:"#7b1fa2",white:"#e0e0e0"},Qe=["#4fc3f7","#ff8a65","#aed581","#ba68c8","#ffd54f"];function U(r){let t=kt[r.toLowerCase()];if(t)return t;let e=0;for(let n=0;n<r.length;n++)e=e*31+r.charCodeAt(n)>>>0;return Qe[e%Qe.length]}var St=new Set(["Time","StartTime","EndTime","BigTime","OnTime","OffTime"]);function te(r,t,e){return Math.min(e,Math.max(t,r))}function ye(r){return"mode"in r}function et(r){return(r&6)===6?"sunrise":(r&10)===10?"sunset":r&2?"night":"day"}function Et(r,t){let e=t?.locale?.language;switch(r){case"mdi:moon-new":return l("schedule_card.moon_phase_new",e);case"mdi:moon-waxing-crescent":return l("schedule_card.moon_phase_waxing_crescent",e);case"mdi:moon-waxing-gibbous":return l("schedule_card.moon_phase_waxing_gibbous",e);case"mdi:moon-full":return l("schedule_card.moon_phase_full",e);case"mdi:moon-waning-gibbous":return l("schedule_card.moon_phase_waning_gibbous",e);case"mdi:moon-waning-crescent":return l("schedule_card.moon_phase_waning_crescent",e);default:return""}}function tt(r){switch(r){case"sunrise":return l("schedule_card.period_sunrise");case"sunset":return l("schedule_card.period_sunset");case"night":return l("schedule_card.period_night");default:return l("schedule_card.period_day")}}function Pt(r){let t=Math.floor(r/60),e=r%60;return`${t}:${String(e).padStart(2,"0")}`}function At(r){let t=r.locale?.time_format;if(t==="12hour"||t==="am_pm"||t==="12")return!0;if(t==="24hour"||t==="24")return!1;let e=t==="language"?r.locale?.language:void 0;return new Intl.DateTimeFormat(e,{hour:"numeric"}).resolvedOptions().hour12??!1}function nt(r){let t=Number(r);return Number.isFinite(t)?String(Math.round(t)):r}function L(r){return r instanceof Error?r.message:String(r)}function xe(r){return!!r&&r.state!=="unavailable"&&r.state!=="unknown"}function it(r,t){return t?Ye(r,t):`${r.getHours()}:${String(r.getMinutes()).padStart(2,"0")}`}function we(r){return Object.entries(r.channel_entity_ids??{}).filter(t=>!!t[1])}function $e(){return Date.now()-1440*60*1e3}function Tt(r,t,e){let n=[],i=new Date(r);for(i.setMinutes(0,0,0);i.getTime()<r||i.getHours()%e!==0;)i.setHours(i.getHours()+1);for(;i.getTime()<=t;)n.push(i.getTime()),i.setHours(i.getHours()+e);return n}var rt=["Sinusoidal","Logarithmic","Linear"],qt={day:1,night:3,sunrise:7,sunset:11};function ke(r,t){return r!=="Sync"?r:t===180?"AntiSync":"Sync"}function at(r){return r==="AntiSync"?l("schedule_card.anti_sync"):r==="EcoSmartBack"?l("schedule_card.ecosmart_back"):r}function Mt(r){return r.flatMap(t=>t==="Sync"?["Sync","AntiSync"]:[t])}var g=class extends k{constructor(){super(...arguments);this._loading=!1;this._pendingLunarToggle=!1;this._channelHistoryByEntity={};this._historyLoading=!1;this._view="glance";this._scheduleLoading=!1;this._schedulePoints=[];this._savingSchedule=!1;this._saveScheduleSucceeded=!1;this._exportingMob=!1;this._importingMob=!1;this._editingIndex=null;this._isNewPoint=!1;this._otherPumps=[];this._countdown=new Z(this)}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this._historyRefreshHandle),this._countdown.stop()}setConfig(e){if(!e||!e.device_id)throw new Error('vectra-studio-schedule-card: "device_id" is required (a light or pump device, never the Tank itself)');this._config=e,this._resolvedFor=void 0,this._group=void 0,this._error=void 0}getCardSize(){return this._group?.kind==="light"?6:4}getGridOptions(){return this._group?.kind==="light"?{columns:12,rows:7,min_columns:4,max_columns:12,min_rows:5,max_rows:10}:{columns:6,rows:4,min_columns:3,max_columns:12,min_rows:3,max_rows:6}}static getStubConfig(){return{device_id:""}}static getConfigForm(){return{schema:[{name:"device_id",required:!0,selector:{device:{integration:"vectra_studio"}}}],computeLabel:e=>e.name==="device_id"?l("editor.device_id"):void 0,computeHelper:e=>e.name==="device_id"?l("editor.device_id_helper"):void 0}}willUpdate(){!this.hass||!this._config||this._resolvedFor!==this._config.device_id&&this._resolveGroup()}async _resolveGroup(){let e=this._config.device_id;this._resolvedFor=e,this._loading=!0,this._error=void 0;try{let n=this.hass.devices?.[e];if(!n)throw new Error(l("schedule_card.device_not_found"));let i=n.via_device_id;if(!i)throw new Error(l("schedule_card.no_tank_found"));let a=await this.hass.callWS({type:"vectra_studio/resolve_schedule_groups",device_id:i}),o=a.groups.find(c=>c.members.some(s=>s.device_id===e));if(!o)throw new Error(l("schedule_card.group_not_found"));this._group=o,this._otherPumps=a.groups.filter(c=>c.kind==="pump").flatMap(c=>c.members).filter(c=>c.device_id!==e),clearInterval(this._historyRefreshHandle),o.kind==="light"&&(this._fetchChannelHistory(o),this._historyRefreshHandle=setInterval(()=>this._fetchChannelHistory(o),g.HISTORY_REFRESH_INTERVAL_MS))}catch(n){this._error=L(n),this._group=void 0}finally{this._loading=!1}}async _fetchChannelHistory(e){let n=e.members.flatMap(i=>Object.values(i.channel_entity_ids??{})).filter(i=>!!i);if(n.length!==0){this._historyLoading=!0;try{let i=await this.hass.callWS({type:"history/history_during_period",start_time:new Date($e()).toISOString(),entity_ids:n,no_attributes:!0,minimal_response:!0}),a={};for(let[o,c]of Object.entries(i))a[o]=c.map(s=>({t:(s.lu??s.lc??0)*1e3,v:Number(s.s)})).filter(s=>Number.isFinite(s.v));this._channelHistoryByEntity=a}catch{this._channelHistoryByEntity={}}finally{this._historyLoading=!1}}}_finishEditing(e){e&&this._isNewPoint&&this._editingIndex!=null&&(this._schedulePoints=this._schedulePoints.filter((n,i)=>i!==this._editingIndex)),this._editingIndex=null,this._workingPoint=void 0,this._isNewPoint=!1}_closeEdit(){this._finishEditing(!0),this._view="glance",this._saveScheduleError=void 0,this._saveScheduleSucceeded=!1}_startEditingPoint(e){this._editingIndex=e,this._isNewPoint=!1;let n=this._schedulePoints[e];this._workingPoint=ye(n)?{...n,params:{...n.params}}:{...n,channels:{...n.channels}}}_cancelEditingPoint(){this._finishEditing(!0)}_saveEditingPoint(){if(this._editingIndex==null||!this._workingPoint)return;let e=[...this._schedulePoints];e[this._editingIndex]=this._workingPoint,this._schedulePoints=e,this._finishEditing(!1)}_deleteEditingPoint(){this._editingIndex!=null&&(this._schedulePoints=this._schedulePoints.filter((e,n)=>n!==this._editingIndex),this._finishEditing(!1))}_updateWorkingPointTime(e){this._workingPoint&&(this._workingPoint={...this._workingPoint,time_minutes:e})}_updateWorkingPointPeriod(e){this._workingPoint&&(this._workingPoint={...this._workingPoint,flags:qt[e]})}_updateWorkingPumpMode(e){let n=this._workingPoint;if(!n||!this._group)return;let i=e==="AntiSync"?"Sync":e,a=e==="AntiSync"?180:i==="Sync"||i==="EcoSmartBack"?0:void 0,o=this._group.mode_params?.[i]??[],c={};for(let s of o)s==="PhaseShift"&&a!==void 0?c[s]=a:s in n.params?c[s]=n.params[s]:s==="RampType"?c[s]=rt[0]:s==="ParentSerial"?c[s]=this._otherPumps[0]?.serial??"":c[s]=this._defaultParamValue(i,s);this._workingPoint={...n,mode:i,params:c}}_updateWorkingPumpParam(e,n){let i=this._workingPoint;i&&(this._workingPoint={...i,params:{...i.params,[e]:n}})}async _openEdit(){this._view="edit",this._scheduleLoading=!0,this._scheduleError=void 0;try{let e=await this.hass.callWS({type:"vectra_studio/read_schedule_group",device_id:this._config.device_id});this._schedulePoints=e.points}catch(e){this._scheduleError=L(e),this._schedulePoints=[]}finally{this._scheduleLoading=!1}}async _saveScheduleToDevice(){this._savingSchedule=!0,this._saveScheduleError=void 0,this._saveScheduleSucceeded=!1;try{let e=this._schedulePoints.map(n=>ye(n)?{...n,flags:1}:n);await this.hass.callService("vectra_studio","write_schedule_group",{device_id:this._config.device_id,points:e}),this._saveScheduleSucceeded=!0,setTimeout(()=>{this._saveScheduleSucceeded=!1},4e3)}catch(e){this._saveScheduleError=L(e)}finally{this._savingSchedule=!1}}async _exportMob(){this._exportingMob=!0,this._mobError=void 0;try{let e=await this.hass.callWS({type:"vectra_studio/export_schedule_group_mob",device_id:this._config.device_id}),n=new Blob([JSON.stringify(e.mob,null,2)],{type:"application/json"}),i=URL.createObjectURL(n),a=document.createElement("a");a.href=i,a.download=`${this._config.device_id}.mob`,a.click(),URL.revokeObjectURL(i)}catch(e){this._mobError=L(e)}finally{this._exportingMob=!1}}_triggerMobFilePicker(){this._mobError=void 0,this.shadowRoot?.querySelector(".mob-file-input")?.click()}async _handleMobFileSelected(e){let n=e.target,i=n.files?.[0];if(n.value="",!!i){if(!i.name.toLowerCase().endsWith(".mob")){this._mobError=l("schedule_card.mob_wrong_extension");return}this._importingMob=!0,this._mobError=void 0;try{let a=await i.text(),o;try{o=JSON.parse(a)}catch{throw new Error(l("schedule_card.mob_invalid_json"))}let c=await this.hass.callWS({type:"vectra_studio/parse_schedule_mob",device_id:this._config.device_id,mob:o});this._schedulePoints=c.points,this._finishEditing(!1)}catch(a){this._mobError=L(a)}finally{this._importingMob=!1}}}_activeSceneState(e){let n=e?.scene_entity_id?this.hass.states[e.scene_entity_id]:void 0;return n&&n.state!=="None"&&n.state!=="unavailable"?n:void 0}_renderSceneBanner(){let e=this._activeSceneState(this._group);if(this._countdown.sync(!!e?.attributes.ends_at),!e)return h;let n=Ze(e.attributes);return d`
       <div class="scene-banner">
         <ha-icon icon="mdi:auto-mode"></ha-icon>
         <span>
-          <strong>${e.state}</strong> ${c("schedule_card.scene_running_instead")}
-          ${i!=null&&i>0?d`(${Ye(i)} ${c("schedule_card.remaining_suffix")})`:h}
+          <strong>${e.state}</strong> ${l("schedule_card.scene_running_instead")}
+          ${n!=null&&n>0?d`(${Je(n)} ${l("schedule_card.remaining_suffix")})`:h}
         </span>
       </div>
-    `}_showMoreInfo(e){this.dispatchEvent(new CustomEvent("hass-more-info",{detail:{entityId:e},bubbles:!0,composed:!0}))}_currentModeText(e,i){let n=this._activeSceneState(e);if(n)return n.state;if(!i)return;let o=i.attributes,a=nt(xe(i.state,o.PhaseShift)),l=o.ParentSerial;if(l){let s=this._otherPumps.find(u=>u.serial===l);if(s)return`${a} (${s.name})`}return a}_renderReading(e,i,n){return d`
+    `}_showMoreInfo(e){this.dispatchEvent(new CustomEvent("hass-more-info",{detail:{entityId:e},bubbles:!0,composed:!0}))}_currentModeText(e,n){let i=this._activeSceneState(e);if(i)return i.state;if(!n)return;let a=n.attributes,o=at(ke(n.state,a.PhaseShift)),c=a.ParentSerial;if(c){let s=this._otherPumps.find(u=>u.serial===c);if(s)return`${o} (${s.name})`}return o}_renderReading(e,n,i){return d`
       <div
         class="reading reading-clickable"
         role="button"
         tabindex="0"
         @click=${()=>this._showMoreInfo(e)}
-        @keydown=${o=>{(o.key==="Enter"||o.key===" ")&&this._showMoreInfo(e)}}
+        @keydown=${a=>{(a.key==="Enter"||a.key===" ")&&this._showMoreInfo(e)}}
       >
-        <span class="reading-value">${i}</span>
-        <span class="reading-unit">${n}</span>
+        <span class="reading-value">${n}</span>
+        <span class="reading-unit">${i}</span>
       </div>
-    `}_renderPumpGlance(){let e=this._group,i=e.members[0],n=i.flow_entity_id?this.hass.states[i.flow_entity_id]:void 0,o=i.speed_entity_id?this.hass.states[i.speed_entity_id]:void 0,a=i.mode_entity_id?this.hass.states[i.mode_entity_id]:void 0,l=ye(n),s=ye(o);return d`
+    `}_renderPumpGlance(){let e=this._group,n=e.members[0],i=n.flow_entity_id?this.hass.states[n.flow_entity_id]:void 0,a=n.speed_entity_id?this.hass.states[n.speed_entity_id]:void 0,o=n.mode_entity_id?this.hass.states[n.mode_entity_id]:void 0,c=xe(i),s=xe(a);return d`
       <ha-card>
         <div class="header">
           <div>
-            <div class="title">${c("schedule_card.pump_title")}</div>
-            <div class="subtitle">${i.name}</div>
+            <div class="title">${l("schedule_card.pump_title")}</div>
+            <div class="subtitle">${n.name}</div>
           </div>
         </div>
         ${this._renderSceneBanner()}
-        ${l?this._renderReading(i.flow_entity_id,et(n.state),n.attributes.unit_of_measurement):s?this._renderReading(i.speed_entity_id,`${et(o.state)}%`,c("schedule_card.speed_not_reliable")):d`<div class="reading-missing">${c("schedule_card.no_flow_data")}</div>`}
-        ${a?d`
+        ${c?this._renderReading(n.flow_entity_id,nt(i.state),i.attributes.unit_of_measurement):s?this._renderReading(n.speed_entity_id,`${nt(a.state)}%`,l("schedule_card.speed_not_reliable")):d`<div class="reading-missing">${l("schedule_card.no_flow_data")}</div>`}
+        ${o?d`
                 <div class="current-mode">
-                  ${c("schedule_card.currently_running")}
-                  <strong>${this._currentModeText(e,a)}</strong>
+                  ${l("schedule_card.currently_running")}
+                  <strong>${this._currentModeText(e,o)}</strong>
                 </div>
               `:h}
-        <button class="edit-button" @click=${()=>this._openEdit()}>${c("schedule_card.edit_schedule")}</button>
+        <button class="edit-button" @click=${()=>this._openEdit()}>${l("schedule_card.edit_schedule")}</button>
       </ha-card>
-    `}_pickAvailableLightMember(){let e=this._group,i=[],n;for(let o of e.members){let l=(o.channel_entity_ids?Object.values(o.channel_entity_ids):[]).find(p=>p!=null),s=l?this.hass.states[l]:void 0;ye(s)?n||(n=o):i.push(o.name)}return{member:n,unavailableNames:i}}_handleIntensityChange(e,i){this._pendingIntensityPercent=e,clearTimeout(this._intensityDebounceHandle),this._intensityDebounceHandle=setTimeout(()=>{this.hass.callService("vectra_studio","set_schedule_intensity",{device_id:i,intensity:e}).finally(()=>{this._pendingIntensityPercent=void 0})},1200)}_handleChartMouseMove(e){let i=e.currentTarget.getBoundingClientRect();this._chartHoverFraction=Math.max(0,Math.min(1,(e.clientX-i.left)/i.width))}_handleChartMouseLeave(){this._chartHoverFraction=void 0}_renderChartHoverOverlay(e){if(this._chartHoverFraction===void 0)return h;let i=$e(e),n=we()+this._chartHoverFraction*24*60*60*1e3,o=i.map(([l,s])=>{let u=this._channelHistoryByEntity[s];if(!u||u.length===0)return null;let p=u.reduce((_,m)=>Math.abs(m.t-n)<Math.abs(_.t-n)?m:_);return{channelName:l,value:Math.round(p.v)}}).filter(l=>l!==null);if(o.length===0)return h;let a=tt(new Date(n),this.hass?.locale);return d`
+    `}_pickAvailableLightMember(){let e=this._group,n=[],i;for(let a of e.members){let c=(a.channel_entity_ids?Object.values(a.channel_entity_ids):[]).find(p=>p!=null),s=c?this.hass.states[c]:void 0;xe(s)?i||(i=a):n.push(a.name)}return{member:i,unavailableNames:n}}_handleIntensityChange(e,n){this._pendingIntensityPercent=e,clearTimeout(this._intensityDebounceHandle),this._intensityDebounceHandle=setTimeout(()=>{this.hass.callService("vectra_studio","set_schedule_intensity",{device_id:n,intensity:e}).finally(()=>{this._pendingIntensityPercent=void 0})},1200)}_handleChartMouseMove(e){let n=e.currentTarget.getBoundingClientRect();this._chartHoverFraction=Math.max(0,Math.min(1,(e.clientX-n.left)/n.width))}_handleChartMouseLeave(){this._chartHoverFraction=void 0}_renderChartHoverOverlay(e){if(this._chartHoverFraction===void 0)return h;let n=we(e),i=$e()+this._chartHoverFraction*24*60*60*1e3,a=n.map(([c,s])=>{let u=this._channelHistoryByEntity[s];if(!u||u.length===0)return null;let p=u.reduce((v,m)=>Math.abs(m.t-i)<Math.abs(v.t-i)?m:v);return{channelName:c,value:Math.round(p.v)}}).filter(c=>c!==null);if(a.length===0)return h;let o=it(new Date(i),this.hass?.locale);return d`
       <div class="chart-hover-line" style="left: ${this._chartHoverFraction*100}%"></div>
-      <div class="chart-hover-time" style="left: ${this._chartHoverFraction*100}%">${a}</div>
+      <div class="chart-hover-time" style="left: ${this._chartHoverFraction*100}%">${o}</div>
       <div class="chart-tooltip" style="left: ${this._chartHoverFraction*100}%">
-        ${o.map(l=>d`
+        ${a.map(c=>d`
             <div class="chart-tooltip-row">
-              <span class="chart-tooltip-swatch" style="background: ${j(l.channelName)}"></span>
-              <span class="chart-tooltip-name">${l.channelName}</span>
-              <span class="chart-tooltip-value">${l.value}%</span>
+              <span class="chart-tooltip-swatch" style="background: ${U(c.channelName)}"></span>
+              <span class="chart-tooltip-name">${c.channelName}</span>
+              <span class="chart-tooltip-value">${c.value}%</span>
             </div>
           `)}
       </div>
-    `}_renderChartLegend(e){let i=$e(e).map(([n])=>n);return i.length===0?h:d`
+    `}_renderChartLegend(e){let n=we(e).map(([i])=>i);return n.length===0?h:d`
       <div class="chart-legend">
-        ${i.map(n=>d`
+        ${n.map(i=>d`
             <span class="chart-legend-item">
-              <span class="chart-legend-swatch" style="background: ${j(n)}"></span>
-              ${n}
+              <span class="chart-legend-swatch" style="background: ${U(i)}"></span>
+              ${i}
             </span>
           `)}
       </div>
-    `}_renderChannelChart(e){if(this._historyLoading)return d`<div class="chart-status">${c("schedule_card.loading_history")}</div>`;let i=this.hass?.locale?.language,n=`${e.device_id}|${i}`;if(n===this._lastChartKey&&this._channelHistoryByEntity===this._lastChartHistoryRef)return this._lastChartResult;let o=this._computeChannelChart(e);return this._lastChartKey=n,this._lastChartHistoryRef=this._channelHistoryByEntity,this._lastChartResult=o,o}_computeChannelChart(e){let i=$e(e);if(i.length===0)return d`<div class="chart-status">${c("schedule_card.no_channel_data")}</div>`;let n=we(),o=1440*60*1e3,a=m=>(m-n)/o*Z,l=m=>Q-Math.max(0,Math.min(100,m))/100*Q,s=Date.now(),u=i.map(([m,b])=>{let y=this._channelHistoryByEntity[b];if(!y||y.length===0)return h;let $=y[y.length-1],rt=(s>$.t?[...y,{t:s,v:$.v}]:y).map(Ee=>`${a(Ee.t).toFixed(1)},${l(Ee.v).toFixed(1)}`).join(" ");return K`<polyline points=${rt} fill="none" stroke=${j(m)} stroke-width="2" />`}).filter(m=>m!==h);if(u.length===0)return d`<div class="chart-status">${c("schedule_card.no_history_yet")}</div>`;let p=this.hass?.locale,_=Pt(n,s,6);return d`
-      <svg class="chart" viewBox="0 0 ${Z} ${Q}" preserveAspectRatio="none">
-        ${[0,50,100].map(m=>K`
-            <line x1="0" x2=${Z} y1=${l(m)} y2=${l(m)} class="chart-gridline-h" />
+    `}_renderChannelChart(e){if(this._historyLoading)return d`<div class="chart-status">${l("schedule_card.loading_history")}</div>`;let n=this.hass?.locale?.language,i=`${e.device_id}|${n}`;if(i===this._lastChartKey&&this._channelHistoryByEntity===this._lastChartHistoryRef)return this._lastChartResult;let a=this._computeChannelChart(e);return this._lastChartKey=i,this._lastChartHistoryRef=this._channelHistoryByEntity,this._lastChartResult=a,a}_computeChannelChart(e){let n=we(e);if(n.length===0)return d`<div class="chart-status">${l("schedule_card.no_channel_data")}</div>`;let i=$e(),a=1440*60*1e3,o=m=>(m-i)/a*Q,c=m=>ee-Math.max(0,Math.min(100,m))/100*ee,s=Date.now(),u=n.map(([m,b])=>{let y=this._channelHistoryByEntity[b];if(!y||y.length===0)return h;let x=y[y.length-1],ot=(s>x.t?[...y,{t:s,v:x.v}]:y).map(Se=>`${o(Se.t).toFixed(1)},${c(Se.v).toFixed(1)}`).join(" ");return Y`<polyline points=${ot} fill="none" stroke=${U(m)} stroke-width="2" />`}).filter(m=>m!==h);if(u.length===0)return d`<div class="chart-status">${l("schedule_card.no_history_yet")}</div>`;let p=this.hass?.locale,v=Tt(i,s,6);return d`
+      <svg class="chart" viewBox="0 0 ${Q} ${ee}" preserveAspectRatio="none">
+        ${[0,50,100].map(m=>Y`
+            <line x1="0" x2=${Q} y1=${c(m)} y2=${c(m)} class="chart-gridline-h" />
           `)}
-        ${_.map(m=>K`
-            <line x1=${a(m)} x2=${a(m)} y1="0" y2=${Q} class="chart-gridline" />
+        ${v.map(m=>Y`
+            <line x1=${o(m)} x2=${o(m)} y1="0" y2=${ee} class="chart-gridline" />
           `)}
         ${u}
       </svg>
       <div class="chart-hour-labels">
-        ${_.map(m=>d`<span class="chart-hour-label" style="left: ${a(m)/Z*100}%"
-              >${tt(new Date(m),p)}</span
+        ${v.map(m=>d`<span class="chart-hour-label" style="left: ${o(m)/Q*100}%"
+              >${it(new Date(m),p)}</span
             >`)}
       </div>
-    `}_lunarState(){let{member:e}=this._pickAvailableLightMember(),i=(this._group?.members??[]).map(l=>l.lunar_switch_entity_id).filter(l=>!!l),n=e?.lunar_switch_entity_id,o=e?.schedule_intensity_entity_id,a=o?this.hass.states[o]?.attributes.moon_phase_icon:void 0;return{entityIds:i,available:!!n,on:!!n&&this.hass.states[n]?.state==="on",phaseIcon:a}}async _setLunar(e,i){if(!(this._pendingLunarToggle||e.length===0)){this._pendingLunarToggle=!0,this._lunarToggleError=void 0;try{await this.hass.callService("switch",i?"turn_on":"turn_off",{entity_id:e})}catch(n){this._lunarToggleError=L(n)}finally{this._pendingLunarToggle=!1}}}_renderLightGlance(){let e=this._group,{member:i,unavailableNames:n}=this._pickAvailableLightMember(),o=i?.schedule_intensity_entity_id,a=o?this.hass.states[o]:void 0,l=a?Math.round(Number(a.state)):void 0,s=this._pendingIntensityPercent??l,u=this._lunarState();return d`
+    `}_lunarState(){let{member:e}=this._pickAvailableLightMember(),n=(this._group?.members??[]).map(c=>c.lunar_switch_entity_id).filter(c=>!!c),i=e?.lunar_switch_entity_id,a=e?.schedule_intensity_entity_id,o=a?this.hass.states[a]?.attributes.moon_phase_icon:void 0;return{entityIds:n,available:!!i,on:!!i&&this.hass.states[i]?.state==="on",phaseIcon:o}}async _setLunar(e,n){if(!(this._pendingLunarToggle||e.length===0)){this._pendingLunarToggle=!0,this._lunarToggleError=void 0;try{await this.hass.callService("switch",n?"turn_on":"turn_off",{entity_id:e})}catch(i){this._lunarToggleError=L(i)}finally{this._pendingLunarToggle=!1}}}_renderLightGlance(){let e=this._group,{member:n,unavailableNames:i}=this._pickAvailableLightMember(),a=n?.schedule_intensity_entity_id,o=a?this.hass.states[a]:void 0,c=o?Math.round(Number(o.state)):void 0,s=this._pendingIntensityPercent??c,u=this._lunarState();return d`
       <ha-card>
         <div class="header">
           <div>
-            <div class="title">${c("schedule_card.light_title")}</div>
+            <div class="title">${l("schedule_card.light_title")}</div>
             <div class="subtitle">${e.members.map(p=>p.name).join(" + ")}</div>
           </div>
           ${u.on?d`<span
                   class="moon-indicator"
-                  title=${u.phaseIcon?Et(u.phaseIcon,this.hass):c("schedule_card.lunar_phases_active")}
+                  title=${u.phaseIcon?Et(u.phaseIcon,this.hass):l("schedule_card.lunar_phases_active")}
                 >
                   <ha-icon icon=${u.phaseIcon??"mdi:moon-waning-crescent"}></ha-icon>
                 </span>`:h}
         </div>
         ${this._renderSceneBanner()}
-        ${n.length>0?d`
+        ${i.length>0?d`
                 <div class="unavailable-note">
-                  ${$t(n)}
-                  ${n.length===1?c("schedule_card.is_unavailable"):c("schedule_card.are_unavailable")}
+                  ${$t(i)}
+                  ${i.length===1?l("schedule_card.is_unavailable"):l("schedule_card.are_unavailable")}
                 </div>
               `:h}
-        ${i?d`
+        ${n?d`
                 <div class="chart-wrapper">
                   <div class="chart-y-axis">
                     <span>100%</span>
@@ -106,15 +202,15 @@ var Se=Object.defineProperty;var ot=Object.getOwnPropertyDescriptor;var at=(r,t)
                     @mousemove=${this._handleChartMouseMove}
                     @mouseleave=${this._handleChartMouseLeave}
                   >
-                    ${this._renderChannelChart(i)} ${this._renderChartHoverOverlay(i)}
+                    ${this._renderChannelChart(n)} ${this._renderChartHoverOverlay(n)}
                   </div>
                 </div>
-                ${this._renderChartLegend(i)}
-              `:d`<div class="reading-missing">${c("schedule_card.no_channel_data")}</div>`}
+                ${this._renderChartLegend(n)}
+              `:d`<div class="reading-missing">${l("schedule_card.no_channel_data")}</div>`}
         ${s!=null?d`
                 <div class="intensity-row">
                   <div class="intensity-label">
-                    <span>${c("schedule_card.overall_intensity")}</span>
+                    <span>${l("schedule_card.overall_intensity")}</span>
                     <span>${s}%</span>
                   </div>
                   <input
@@ -126,13 +222,13 @@ var Se=Object.defineProperty;var ot=Object.getOwnPropertyDescriptor;var at=(r,t)
                   />
                 </div>
               `:h}
-        <button class="edit-button" @click=${()=>this._openEdit()}>${c("schedule_card.edit_schedule")}</button>
+        <button class="edit-button" @click=${()=>this._openEdit()}>${l("schedule_card.edit_schedule")}</button>
       </ha-card>
-    `}_renderLunarToggle(){let e=this._lunarState();if(!e.available)return h;let i=c(e.on?"schedule_card.lunar_disable":"schedule_card.lunar_enable");return d`<button
+    `}_renderLunarToggle(){let e=this._lunarState();if(!e.available)return h;let n=l(e.on?"schedule_card.lunar_disable":"schedule_card.lunar_enable");return d`<button
       class="header-icon-button moon-toggle ${e.on?"on":""}"
       ?disabled=${this._pendingLunarToggle}
-      title=${i}
-      aria-label=${i}
+      title=${n}
+      aria-label=${n}
       @click=${()=>this._setLunar(e.entityIds,!e.on)}
     >
       <ha-icon
@@ -144,19 +240,19 @@ var Se=Object.defineProperty;var ot=Object.getOwnPropertyDescriptor;var at=(r,t)
         <div class="edit-header">
           <button
             class="back-button"
-            title=${c("schedule_card.back")}
-            aria-label=${c("schedule_card.back")}
+            title=${l("schedule_card.back")}
+            aria-label=${l("schedule_card.back")}
             @click=${()=>this._closeEdit()}
           >
             <ha-icon icon="mdi:arrow-left"></ha-icon>
           </button>
-          <div class="title">${c("schedule_card.edit_schedule")}</div>
+          <div class="title">${l("schedule_card.edit_schedule")}</div>
           ${this._group?.kind==="light"?this._renderLunarToggle():h}
           <button
             class="header-icon-button"
             ?disabled=${this._importingMob||this._editingIndex!=null}
-            title=${c("schedule_card.load_mob")}
-            aria-label=${c("schedule_card.load_mob")}
+            title=${l("schedule_card.load_mob")}
+            aria-label=${l("schedule_card.load_mob")}
             @click=${()=>this._triggerMobFilePicker()}
           >
             <ha-icon
@@ -167,8 +263,8 @@ var Se=Object.defineProperty;var ot=Object.getOwnPropertyDescriptor;var at=(r,t)
           <button
             class="header-icon-button"
             ?disabled=${this._exportingMob||this._editingIndex!=null}
-            title=${c("schedule_card.download_mob")}
-            aria-label=${c("schedule_card.download_mob")}
+            title=${l("schedule_card.download_mob")}
+            aria-label=${l("schedule_card.download_mob")}
             @click=${()=>this._exportMob()}
           >
             <ha-icon
@@ -181,7 +277,7 @@ var Se=Object.defineProperty;var ot=Object.getOwnPropertyDescriptor;var at=(r,t)
             class="mob-file-input"
             accept=".mob"
             style="display: none"
-            @change=${i=>this._handleMobFileSelected(i)}
+            @change=${n=>this._handleMobFileSelected(n)}
           />
         </div>
         ${this._mobError?d`<div class="save-schedule-error">${this._mobError}</div>`:h}
@@ -190,56 +286,56 @@ var Se=Object.defineProperty;var ot=Object.getOwnPropertyDescriptor;var at=(r,t)
       </ha-card>
     `}_renderSaveScheduleControls(){return d`
       ${this._saveScheduleError?d`<div class="save-schedule-error">${this._saveScheduleError}</div>`:h}
-      ${this._saveScheduleSucceeded?d`<div class="save-schedule-success">${c("schedule_card.schedule_saved")}</div>`:h}
+      ${this._saveScheduleSucceeded?d`<div class="save-schedule-success">${l("schedule_card.schedule_saved")}</div>`:h}
       <button
         class="save-schedule-button"
         ?disabled=${this._savingSchedule||this._editingIndex!=null}
         @click=${()=>this._saveScheduleToDevice()}
       >
-        ${this._savingSchedule?c("schedule_card.saving_schedule"):c("schedule_card.save_schedule")}
+        ${this._savingSchedule?l("schedule_card.saving_schedule"):l("schedule_card.save_schedule")}
       </button>
       <div class="app-cache-note">
         <ha-icon icon="mdi:information-outline"></ha-icon>
-        <span>${c("schedule_card.app_cache_note")}</span>
+        <span>${l("schedule_card.app_cache_note")}</span>
       </div>
       ${this._group?.mixed_channels?d`<div class="app-cache-note">
               <ha-icon icon="mdi:information-outline"></ha-icon>
-              <span>${c("schedule_card.mixed_channels_note")}</span>
+              <span>${l("schedule_card.mixed_channels_note")}</span>
             </div>`:h}
-    `}_renderScheduleEditView(e,i){return this._scheduleError?this._renderEditShell(d`<div class="warning">${this._scheduleError}</div>`):this._scheduleLoading?this._renderEditShell(d`<div class="loading">${c("schedule_card.loading")}</div>`):this._renderEditShell(d`
+    `}_renderScheduleEditView(e,n){return this._scheduleError?this._renderEditShell(d`<div class="warning">${this._scheduleError}</div>`):this._scheduleLoading?this._renderEditShell(d`<div class="loading">${l("schedule_card.loading")}</div>`):this._renderEditShell(d`
       <div class="point-list">
-        ${this._schedulePoints.map((n,o)=>this._editingIndex===o?e():this._renderPointRow(n,o))}
+        ${this._schedulePoints.map((i,a)=>this._editingIndex===a?e():this._renderPointRow(i,a))}
       </div>
-      <button class="add-point-button" ?disabled=${this._editingIndex!=null} @click=${i}>
-        ${c("schedule_card.add_point")}
+      <button class="add-point-button" ?disabled=${this._editingIndex!=null} @click=${n}>
+        ${l("schedule_card.add_point")}
       </button>
       ${this._renderSaveScheduleControls()}
-    `)}_renderPumpEditView(){return this._renderScheduleEditView(()=>this._renderPumpPointEditForm(),()=>this._addPumpPoint())}_renderPointRow(e,i){let n=Ze(e.flags);return d`
-      <button class="point-row" @click=${()=>this._startEditingPoint(i)}>
-        <span class="point-time">${St(e.time_minutes)}</span>
-        ${be(e)?d`<span class="point-mode">${e.mode}</span>`:d`${this._renderLightChannelBars(e)}
-                <span class="point-period period-${n}">${Qe(n)}</span>`}
+    `)}_renderPumpEditView(){return this._renderScheduleEditView(()=>this._renderPumpPointEditForm(),()=>this._addPumpPoint())}_renderPointRow(e,n){let i=et(e.flags);return d`
+      <button class="point-row" @click=${()=>this._startEditingPoint(n)}>
+        <span class="point-time">${Pt(e.time_minutes)}</span>
+        ${ye(e)?d`<span class="point-mode">${e.mode}</span>`:d`${this._renderLightChannelBars(e)}
+                <span class="point-period period-${i}">${tt(i)}</span>`}
       </button>
     `}_renderLightChannelBars(e){return d`
       <span class="point-channel-bars">
-        ${Object.entries(e.channels).map(([i,n])=>{let o=Math.max(0,Math.min(100,n));return d`
+        ${Object.entries(e.channels).map(([n,i])=>{let a=Math.max(0,Math.min(100,i));return d`
             <span
               class="point-channel-bar"
-              title="${i}: ${Math.round(o)}%"
-              style="height: ${Math.max(3,o/100*18)}px; background: ${j(i)}; opacity: ${.5+.5*(o/100)}"
+              title="${n}: ${Math.round(a)}%"
+              style="height: ${Math.max(3,a/100*18)}px; background: ${U(n)}; opacity: ${.5+.5*(a/100)}"
             ></span>
           `})}
       </span>
-    `}_renderTimeField(e){let i=Math.floor(e.time_minutes/60),n=e.time_minutes%60,o=kt(this.hass),a=o?i%12===0?12:i%12:i,l=i<12?"AM":"PM",s=u=>{let p=u.target.closest(".time-fields"),_=p.querySelector(".time-hour"),m=p.querySelector(".time-minute"),b=p.querySelector(".time-ampm"),y=Number(_.value),$=Number(m.value);o&&(y=y%12,b?.value==="PM"&&(y+=12)),this._updateWorkingPointTime(y*60+$)};return d`
+    `}_renderTimeField(e){let n=Math.floor(e.time_minutes/60),i=e.time_minutes%60,a=At(this.hass),o=a?n%12===0?12:n%12:n,c=n<12?"AM":"PM",s=u=>{let p=u.target.closest(".time-fields"),v=p.querySelector(".time-hour"),m=p.querySelector(".time-minute"),b=p.querySelector(".time-ampm"),y=Number(v.value),x=Number(m.value);a&&(y=y%12,b?.value==="PM"&&(y+=12)),this._updateWorkingPointTime(y*60+x)};return d`
       <label>
-        ${c("schedule_card.time")}
+        ${l("schedule_card.time")}
         <span class="time-fields">
           <input
             class="time-hour"
             type="number"
-            min=${o?1:0}
-            max=${o?12:23}
-            .value=${String(a)}
+            min=${a?1:0}
+            max=${a?12:23}
+            .value=${String(o)}
             @change=${s}
           />
           <span class="time-colon">:</span>
@@ -248,111 +344,111 @@ var Se=Object.defineProperty;var ot=Object.getOwnPropertyDescriptor;var at=(r,t)
             type="number"
             min="0"
             max="59"
-            .value=${String(n).padStart(2,"0")}
+            .value=${String(i).padStart(2,"0")}
             @change=${s}
           />
-          ${o?d`<select class="time-ampm" .value=${l} @change=${s}>
-                  <option value="AM" ?selected=${l==="AM"}>AM</option>
-                  <option value="PM" ?selected=${l==="PM"}>PM</option>
+          ${a?d`<select class="time-ampm" .value=${c} @change=${s}>
+                  <option value="AM" ?selected=${c==="AM"}>AM</option>
+                  <option value="PM" ?selected=${c==="PM"}>PM</option>
                 </select>`:h}
         </span>
       </label>
-    `}_renderTimeOnlyField(e){return d` <div class="edit-row">${this._renderTimeField(e)}</div> `}_renderTimeAndPeriodFields(e){let i=Ze(e.flags);return d`
+    `}_renderTimeOnlyField(e){return d` <div class="edit-row">${this._renderTimeField(e)}</div> `}_renderTimeAndPeriodFields(e){let n=et(e.flags);return d`
       <div class="edit-row">
         ${this._renderTimeField(e)}
         <label>
-          ${c("schedule_card.period")}
+          ${l("schedule_card.period")}
           <select
             class="period-select"
-            .value=${i}
-            @change=${n=>this._updateWorkingPointPeriod(n.target.value)}
+            .value=${n}
+            @change=${i=>this._updateWorkingPointPeriod(i.target.value)}
           >
-            ${["day","night","sunrise","sunset"].map(n=>d`<option value=${n} ?selected=${n===i}>${Qe(n)}</option>`)}
+            ${["day","night","sunrise","sunset"].map(i=>d`<option value=${i} ?selected=${i===n}>${tt(i)}</option>`)}
           </select>
         </label>
       </div>
     `}_renderEditActions(){return d`
       <div class="edit-actions">
         <button class="cancel-button" @click=${()=>this._cancelEditingPoint()}>
-          ${c("schedule_card.cancel")}
+          ${l("schedule_card.cancel")}
         </button>
         <button class="delete-point-button" @click=${()=>this._deleteEditingPoint()}>
-          ${c("schedule_card.delete")}
+          ${l("schedule_card.delete")}
         </button>
         <button class="save-point-button" @click=${()=>this._saveEditingPoint()}>
-          ${c("schedule_card.save")}
+          ${l("schedule_card.save")}
         </button>
       </div>
-    `}_addPumpPoint(){let e=this._group?.modes?.[0];if(!e)return;let i={time_minutes:0,flags:1,mode:e,params:{}};this._schedulePoints=[...this._schedulePoints,i],this._startEditingPoint(this._schedulePoints.length-1),this._isNewPoint=!0,this._updateWorkingPumpMode(xe(e,void 0))}_renderPumpPointEditForm(){let e=this._workingPoint,i=this._group?.modes??[],n=Tt(i),o=xe(e.mode,e.params.PhaseShift),a=(this._group?.mode_params?.[e.mode]??[]).filter(l=>l!=="PhaseShift");return d`
+    `}_addPumpPoint(){let e=this._group?.modes?.[0];if(!e)return;let n={time_minutes:0,flags:1,mode:e,params:{}};this._schedulePoints=[...this._schedulePoints,n],this._startEditingPoint(this._schedulePoints.length-1),this._isNewPoint=!0,this._updateWorkingPumpMode(ke(e,void 0))}_renderPumpPointEditForm(){let e=this._workingPoint,n=this._group?.modes??[],i=Mt(n),a=ke(e.mode,e.params.PhaseShift),o=(this._group?.mode_params?.[e.mode]??[]).filter(c=>c!=="PhaseShift");return d`
       <div class="point-edit-form">
         ${this._renderTimeOnlyField(e)}
         <label class="mode-label">
-          ${c("schedule_card.mode")}
+          ${l("schedule_card.mode")}
           <select
-            .value=${o}
-            @change=${l=>this._updateWorkingPumpMode(l.target.value)}
+            .value=${a}
+            @change=${c=>this._updateWorkingPumpMode(c.target.value)}
           >
-            ${n.map(l=>d`<option value=${l} ?selected=${l===o}>${nt(l)}</option>`)}
+            ${i.map(c=>d`<option value=${c} ?selected=${c===a}>${at(c)}</option>`)}
           </select>
         </label>
-        ${a.map(l=>this._renderPumpParamInput(l,e.params[l]))} ${this._renderEditActions()}
+        ${o.map(c=>this._renderPumpParamInput(c,e.params[c]))} ${this._renderEditActions()}
       </div>
-    `}_paramRange(e){let i=this._workingPoint;return i?this._group?.param_ranges?.[i.mode]?.[e]:void 0}_defaultParamValue(e,i){let n=this._group?.param_ranges?.[e]?.[i];return n?i==="MaxSpeed"||i==="MinSpeed"?ee(500,n.min,n.max):n.min:0}_renderPumpParamInput(e,i){if(e==="RampType")return d`
+    `}_paramRange(e){let n=this._workingPoint;return n?this._group?.param_ranges?.[n.mode]?.[e]:void 0}_defaultParamValue(e,n){let i=this._group?.param_ranges?.[e]?.[n];return i?n==="MaxSpeed"||n==="MinSpeed"?te(500,i.min,i.max):i.min:0}_renderPumpParamInput(e,n){if(e==="RampType")return d`
         <label class="param-label">
           ${e}
           <select
-            .value=${String(i)}
-            @change=${a=>this._updateWorkingPumpParam(e,a.target.value)}
+            .value=${String(n)}
+            @change=${o=>this._updateWorkingPumpParam(e,o.target.value)}
           >
-            ${it.map(a=>d`<option value=${a} ?selected=${a===i}>${a}</option>`)}
+            ${rt.map(o=>d`<option value=${o} ?selected=${o===n}>${o}</option>`)}
           </select>
         </label>
       `;if(e==="ParentSerial")return d`
         <label class="param-label">
-          ${c("schedule_card.parent_pump")}
-          ${this._otherPumps.length===0?d`<div class="no-other-pumps">${c("schedule_card.no_other_pumps")}</div>`:d`
+          ${l("schedule_card.parent_pump")}
+          ${this._otherPumps.length===0?d`<div class="no-other-pumps">${l("schedule_card.no_other_pumps")}</div>`:d`
                   <select
-                    .value=${String(i??"")}
-                    @change=${a=>this._updateWorkingPumpParam(e,a.target.value)}
+                    .value=${String(n??"")}
+                    @change=${o=>this._updateWorkingPumpParam(e,o.target.value)}
                   >
-                    ${this._otherPumps.map(a=>d`<option value=${a.serial} ?selected=${a.serial===i}>${a.name}</option>`)}
+                    ${this._otherPumps.map(o=>d`<option value=${o.serial} ?selected=${o.serial===n}>${o.name}</option>`)}
                   </select>
                 `}
         </label>
-      `;if(e==="Variance"){let a=[[c("schedule_card.variance_none"),0],[c("schedule_card.variance_low"),200],[c("schedule_card.variance_medium"),550],[c("schedule_card.variance_high"),850]],l=(()=>{let s=Number(i??0);return s===0?a[0][0]:s<400?a[1][0]:s<700?a[2][0]:a[3][0]})();return d`
+      `;if(e==="Variance"){let o=[[l("schedule_card.variance_none"),0],[l("schedule_card.variance_low"),200],[l("schedule_card.variance_medium"),550],[l("schedule_card.variance_high"),850]],c=(()=>{let s=Number(n??0);return s===0?o[0][0]:s<400?o[1][0]:s<700?o[2][0]:o[3][0]})();return d`
         <label class="param-label">
           ${e}
           <select
-            .value=${l}
-            @change=${s=>{let u=a.find(p=>p[0]===s.target.value);u&&this._updateWorkingPumpParam(e,u[1])}}
+            .value=${c}
+            @change=${s=>{let u=o.find(p=>p[0]===s.target.value);u&&this._updateWorkingPumpParam(e,u[1])}}
           >
-            ${a.map(([s])=>d`<option value=${s} ?selected=${s===l}>${s}</option>`)}
+            ${o.map(([s])=>d`<option value=${s} ?selected=${s===c}>${s}</option>`)}
           </select>
         </label>
-      `}let n=e==="MaxSpeed"||e==="MinSpeed",o=this._paramRange(e);if(n){let a=this._group?.members?.[0]?.supports_reverse===!0,l=Number(i??0),s=Math.sign(l)*Math.round(Math.abs(l)/10),u=o?o.min/10:0,p=o?o.max/10:100;return d`
+      `}let i=e==="MaxSpeed"||e==="MinSpeed",a=this._paramRange(e);if(i){let o=this._group?.members?.[0]?.supports_reverse===!0,c=Number(n??0),s=Math.sign(c)*Math.round(Math.abs(c)/10),u=a?a.min/10:0,p=a?a.max/10:100;return d`
         <label class="param-label">
           ${e} (%)
           <input
             type="number"
-            min=${a?-p:u}
+            min=${o?-p:u}
             max=${p}
             step="1"
             .value=${String(s)}
-            title=${a?c("schedule_card.reverse_hint"):h}
-            @change=${_=>{let m=_.target,b=Number(m.value);!a&&b<0&&(b=Math.abs(b));let y=ee(Math.round(Math.abs(b)),u,p),$=(b<0?-1:1)*y;m.value=String($),this._updateWorkingPumpParam(e,$*10)}}
+            title=${o?l("schedule_card.reverse_hint"):h}
+            @change=${v=>{let m=v.target,b=Number(m.value);!o&&b<0&&(b=Math.abs(b));let y=te(Math.round(Math.abs(b)),u,p),x=(b<0?-1:1)*y;m.value=String(x),this._updateWorkingPumpParam(e,x*10)}}
           />
-          ${a?d`<span class="field-hint">${c("schedule_card.reverse_hint")}</span>`:h}
+          ${o?d`<span class="field-hint">${l("schedule_card.reverse_hint")}</span>`:h}
         </label>
-      `}if(xt.has(e)){let a=Number(i??0)/1e3;return d`
+      `}if(St.has(e)){let o=Number(n??0)/1e3;return d`
         <label class="param-label">
-          ${e} (${c("schedule_card.seconds_unit")})
+          ${e} (${l("schedule_card.seconds_unit")})
           <input
             type="number"
-            min=${o?o.min/1e3:0}
-            max=${o?o.max/1e3:h}
-            step=${o?o.step/1e3:"any"}
-            .value=${String(a)}
-            @change=${l=>{let s=l.target,u=Math.round(Number(s.value)*1e3);o&&(u=ee(Math.round(u/o.step)*o.step,o.min,o.max)),s.value=String(u/1e3),this._updateWorkingPumpParam(e,u)}}
+            min=${a?a.min/1e3:0}
+            max=${a?a.max/1e3:h}
+            step=${a?a.step/1e3:"any"}
+            .value=${String(o)}
+            @change=${c=>{let s=c.target,u=Math.round(Number(s.value)*1e3);a&&(u=te(Math.round(u/a.step)*a.step,a.min,a.max)),s.value=String(u/1e3),this._updateWorkingPumpParam(e,u)}}
           />
         </label>
       `}return d`
@@ -360,38 +456,38 @@ var Se=Object.defineProperty;var ot=Object.getOwnPropertyDescriptor;var at=(r,t)
         ${e}
         <input
           type="number"
-          min=${o?o.min:h}
-          max=${o?o.max:h}
-          step=${o?o.step:h}
-          .value=${String(i??0)}
-          @change=${a=>{let l=a.target,s=Number(l.value);o&&(s=ee(s,o.min,o.max)),l.value=String(s),this._updateWorkingPumpParam(e,s)}}
+          min=${a?a.min:h}
+          max=${a?a.max:h}
+          step=${a?a.step:h}
+          .value=${String(n??0)}
+          @change=${o=>{let c=o.target,s=Number(c.value);a&&(s=te(s,a.min,a.max)),c.value=String(s),this._updateWorkingPumpParam(e,s)}}
         />
       </label>
-    `}_renderLightEditView(){return this._renderScheduleEditView(()=>this._renderLightPointEditForm(),()=>this._addLightPoint())}_addLightPoint(){let e=this._group?.channels??[];if(e.length===0)return;let i={time_minutes:0,flags:1,channels:Object.fromEntries(e.map(n=>[n,0]))};this._schedulePoints=[...this._schedulePoints,i],this._startEditingPoint(this._schedulePoints.length-1),this._isNewPoint=!0}_updateWorkingLightChannel(e,i){let n=this._workingPoint;n&&(this._workingPoint={...n,channels:{...n.channels,[e]:i}})}_renderLightPointEditForm(){let e=this._workingPoint,i=this._group?.channels??[];return d`
+    `}_renderLightEditView(){return this._renderScheduleEditView(()=>this._renderLightPointEditForm(),()=>this._addLightPoint())}_addLightPoint(){let e=this._group?.channels??[];if(e.length===0)return;let n={time_minutes:0,flags:1,channels:Object.fromEntries(e.map(i=>[i,0]))};this._schedulePoints=[...this._schedulePoints,n],this._startEditingPoint(this._schedulePoints.length-1),this._isNewPoint=!0}_updateWorkingLightChannel(e,n){let i=this._workingPoint;i&&(this._workingPoint={...i,channels:{...i.channels,[e]:n}})}_renderLightPointEditForm(){let e=this._workingPoint,n=this._group?.channels??[];return d`
       <div class="point-edit-form">
         ${this._renderTimeAndPeriodFields(e)}
-        ${i.map(n=>{let o=e.channels[n]??0;return d`
+        ${n.map(i=>{let a=e.channels[i]??0;return d`
             <label class="channel-slider-label">
-              <span class="channel-slider-name" style="color: ${j(n)}">${n}</span>
-              <span class="channel-slider-value">${o}%</span>
+              <span class="channel-slider-name" style="color: ${U(i)}">${i}</span>
+              <span class="channel-slider-value">${a}%</span>
               <input
                 type="range"
                 min="0"
                 max="100"
-                .value=${String(o)}
-                @input=${a=>this._updateWorkingLightChannel(n,Number(a.target.value))}
+                .value=${String(a)}
+                @input=${o=>this._updateWorkingLightChannel(i,Number(o.target.value))}
               />
             </label>
           `})}
         ${this._renderEditActions()}
       </div>
-    `}render(){return this._config?this._error?d`
+    `}render(){return Ge(this,this.hass?.themes?.darkMode),this._config?this._error?d`
         <ha-card>
           <div class="warning">${this._error}</div>
         </ha-card>
       `:this._loading||!this._group?d`
         <ha-card>
-          <div class="loading">${c("schedule_card.loading")}</div>
+          <div class="loading">${l("schedule_card.loading")}</div>
         </ha-card>
       `:this._view==="edit"?this._group.kind==="pump"?this._renderPumpEditView():this._renderLightEditView():this._group.kind==="pump"?this._renderPumpGlance():this._renderLightGlance():h}};g.HISTORY_REFRESH_INTERVAL_MS=300*1e3,g.styles=ie`
     ha-card {
@@ -982,7 +1078,8 @@ var Se=Object.defineProperty;var ot=Object.getOwnPropertyDescriptor;var at=(r,t)
       color: var(--secondary-text-color);
       font-size: 0.85em;
     }
-  `,f([Y({attribute:!1})],g.prototype,"hass",2),f([v()],g.prototype,"_config",2),f([v()],g.prototype,"_group",2),f([v()],g.prototype,"_error",2),f([v()],g.prototype,"_loading",2),f([v()],g.prototype,"_pendingIntensityPercent",2),f([v()],g.prototype,"_pendingLunarToggle",2),f([v()],g.prototype,"_lunarToggleError",2),f([v()],g.prototype,"_channelHistoryByEntity",2),f([v()],g.prototype,"_historyLoading",2),f([v()],g.prototype,"_chartHoverFraction",2),f([v()],g.prototype,"_view",2),f([v()],g.prototype,"_scheduleLoading",2),f([v()],g.prototype,"_scheduleError",2),f([v()],g.prototype,"_schedulePoints",2),f([v()],g.prototype,"_savingSchedule",2),f([v()],g.prototype,"_saveScheduleError",2),f([v()],g.prototype,"_saveScheduleSucceeded",2),f([v()],g.prototype,"_exportingMob",2),f([v()],g.prototype,"_importingMob",2),f([v()],g.prototype,"_mobError",2),f([v()],g.prototype,"_editingIndex",2),f([v()],g.prototype,"_workingPoint",2),f([v()],g.prototype,"_isNewPoint",2),f([v()],g.prototype,"_otherPumps",2),g=f([qe("vectra-studio-schedule-card")],g);window.customCards=window.customCards||[];window.customCards.push({type:"vectra-studio-schedule-card",name:"Mobius Schedule",description:"View and edit a Mobius light or pump schedule.",preview:!1});export{g as MobiusScheduleCard};
+    ${Be}
+  `,f([X({attribute:!1})],g.prototype,"hass",2),f([_()],g.prototype,"_config",2),f([_()],g.prototype,"_group",2),f([_()],g.prototype,"_error",2),f([_()],g.prototype,"_loading",2),f([_()],g.prototype,"_pendingIntensityPercent",2),f([_()],g.prototype,"_pendingLunarToggle",2),f([_()],g.prototype,"_lunarToggleError",2),f([_()],g.prototype,"_channelHistoryByEntity",2),f([_()],g.prototype,"_historyLoading",2),f([_()],g.prototype,"_chartHoverFraction",2),f([_()],g.prototype,"_view",2),f([_()],g.prototype,"_scheduleLoading",2),f([_()],g.prototype,"_scheduleError",2),f([_()],g.prototype,"_schedulePoints",2),f([_()],g.prototype,"_savingSchedule",2),f([_()],g.prototype,"_saveScheduleError",2),f([_()],g.prototype,"_saveScheduleSucceeded",2),f([_()],g.prototype,"_exportingMob",2),f([_()],g.prototype,"_importingMob",2),f([_()],g.prototype,"_mobError",2),f([_()],g.prototype,"_editingIndex",2),f([_()],g.prototype,"_workingPoint",2),f([_()],g.prototype,"_isNewPoint",2),f([_()],g.prototype,"_otherPumps",2),g=f([Ve("vectra-studio-schedule-card")],g);window.customCards=window.customCards||[];window.customCards.push({type:"vectra-studio-schedule-card",name:"Mobius Schedule",description:"View and edit a Mobius light or pump schedule.",preview:!1});export{g as MobiusScheduleCard};
 /*! Bundled license information:
 
 @lit/reactive-element/css-tag.js:

@@ -12,7 +12,7 @@ esphome:
   friendly_name: ${friendly_name}
   project:
     name: xsiimonox.vectra_schachtwaechter
-    version: "0.7.5"
+    version: "0.8.0"
 
 esp8266:
   board: d1_mini
@@ -45,6 +45,11 @@ update:
 web_server:
   port: 80
   version: 3
+  css_include: aquarium.css
+  js_include: aquarium-webserver.js
+  js_url: ""
+  css_url: ""
+  local: false
 
 wifi:
   # On first start, join the temporary access point below and use its

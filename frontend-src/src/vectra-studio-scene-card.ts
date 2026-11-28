@@ -1,3 +1,4 @@
+import { aquariumStyles, syncAquariumTheme } from "./aquarium-design";
 import { LitElement, html, css, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, LovelaceCardConfig } from "custom-card-helpers";
@@ -134,6 +135,7 @@ export class MobiusSceneCard extends LitElement {
   }
 
   protected render() {
+    syncAquariumTheme(this, (this.hass?.themes as { darkMode?: boolean } | undefined)?.darkMode);
     if (!this._config) return nothing;
     const lang = this.hass?.locale?.language;
     const stateObj = this._stateObj;
@@ -303,6 +305,7 @@ export class MobiusSceneCard extends LitElement {
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
     }
+    ${aquariumStyles}
   `;
 }
 

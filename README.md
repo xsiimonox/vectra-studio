@@ -136,3 +136,7 @@ GPL-2.0, einschließlich der übernommenen Teile. Siehe [LICENSE](LICENSE) und
 [NOTICE.md](NOTICE.md). Unabhängiges Projekt ohne Verbindung zu EcoTech Marine.
 
 [Fehler melden oder Funktionen vorschlagen](https://github.com/xsiimonox/vectra-studio/issues).
+
+## Aquarium Design 0.8.0
+
+Diese Version verwendet die gemeinsame Aquarium-Designsprache 0.2.0 mit Hell-/Dunkelmodus, türkisem Akzent, einheitlichen Karten und mindestens 44 Pixel hohen Standardbedienelementen. Die Gestaltung ist im Paket enthalten; kein Zugriff auf eine zentrale Website ist erforderlich. Vorhandene Gerätefunktionen und Freigabegrenzen gelten weiter. Nach dem Update Home Assistant vollständig neu starten und die Ansicht neu laden. ESP-Oberflächen benötigen die zugehörige neue Firmware; ein HA-Update flasht keinen ESP automatisch.
