@@ -28,9 +28,26 @@ jobs:
         run: node --test
       - run: npm test
       - run: npm run check
+      - run: python tools/validate_design.py
       - run: python -m unittest discover -s tests -p "test_*.py"
       - run: python tools/validate_release.py --package
       - uses: actions/upload-artifact@v4
         with:
           name: vectra-studio
           path: dist/*.zip
+  hassfest:
+    name: Home Assistant manifest (hassfest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    name: HACS validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+          ignore: brands
